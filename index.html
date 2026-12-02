@@ -32,6 +32,20 @@
         .yazio-modal-close { color: #475569; font-size: 1.5rem; line-height: 1; padding: 0.25rem 0.5rem; border-radius: 0.25rem; }
         .yazio-modal-close:hover { background: #f1f5f9; }
         .calorie-estimate { color: #0369a1; font-size: 0.75rem; white-space: nowrap; }
+        .lc-toggle { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.14); border-radius: 9999px; padding: 0.25rem 0.75rem 0.25rem 0.35rem; font-size: 0.8rem; font-weight: 600; transition: background 0.18s ease; }
+        .lc-toggle:hover { background: rgba(255,255,255,0.24); }
+        .lc-toggle .lc-track { position: relative; width: 2.1rem; height: 1.15rem; border-radius: 9999px; background: rgba(15,23,42,0.45); transition: background 0.18s ease; }
+        .lc-toggle .lc-track::after { content: ''; position: absolute; top: 0.15rem; left: 0.15rem; width: 0.85rem; height: 0.85rem; border-radius: 9999px; background: #ffffff; transition: transform 0.18s ease; }
+        .lc-toggle[aria-checked="true"] { background: #16a34a; }
+        .lc-toggle[aria-checked="true"] .lc-track { background: rgba(255,255,255,0.35); }
+        .lc-toggle[aria-checked="true"] .lc-track::after { transform: translateX(0.95rem); }
+        .lc-banner { display: none; }
+        body.lowcarb .lc-banner { display: flex; }
+        body.lowcarb .recipe-card.lc-high { display: none; }
+        .lc-note { display: none; font-size: 0.75rem; color: #b45309; font-weight: 600; }
+        body.lowcarb a.lc-skip { text-decoration: line-through; opacity: 0.55; pointer-events: none; }
+        body.lowcarb a.lc-skip + .lc-note { display: inline; }
+        .nutrition-chip.lc-chip-high { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
     </style>
 </head>
 <body class="bg-gradient-to-b from-slate-50 to-blue-50 text-gray-800 font-sans min-h-screen">
@@ -43,7 +57,8 @@
     </div>
 </div>
 <header class="text-white shadow-lg sticky top-0 z-50 px-6 py-3" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%); border-bottom: 2px solid rgba(59,130,246,0.5);">
-    <div class="max-w-5xl mx-auto grid grid-cols-5 sm:grid-cols-9 gap-2">
+    <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
         <button onclick="openTab('week1',this)" class="tab-btn active text-white outline-none py-2 px-1 text-center">
             <span class="btn-emoji">🍗</span><span class="btn-label">Week 1</span>
         </button>
@@ -65,12 +80,21 @@
         <button onclick="openTab('week7',this)" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
             <span class="btn-emoji">🥙</span><span class="btn-label">Week 7</span>
         </button>
+        <button onclick="openTab('lowcarb',this)" data-tab="lowcarb" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
+            <span class="btn-emoji">🥑</span><span class="btn-label">Low Carb</span>
+        </button>
         <button onclick="openTab('rules',this)" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
             <span class="btn-emoji">⚙️</span><span class="btn-label">Rules</span>
         </button>
         <button onclick="openTab('weekend',this)" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
             <span class="btn-emoji">🍟</span><span class="btn-label">Restaurants</span>
         </button>
+    </div>
+    <div class="mt-2 flex justify-end">
+        <button type="button" id="lc-toggle" class="lc-toggle text-white outline-none" role="switch" aria-checked="false" title="Hide recipes over the low-carb limit">
+            <span class="lc-track"></span><span>🥑 Low-carb mode</span>
+        </button>
+    </div>
     </div>
 </header>
 
@@ -1180,6 +1204,327 @@
         </div>
     </div>
 
+    <!-- ═══════════════════════════════════════════ LOW CARB -->
+    <div id="lowcarb" class="tab-content">
+        <div class="bg-gradient-to-r from-emerald-700 to-lime-500 text-white rounded-xl p-6 mb-8 shadow-md">
+            <h2 class="text-2xl font-bold mb-2">🥑 Low Carb: Onion-Sheet Lasagna &amp; Friends</h2>
+            <p class="text-emerald-50">A full low-carb day built from scratch: egg cups, a crunchy Caesar bowl, a lasagna that uses boiled onion layers instead of noodles, and snacks that actually taste like snacks. Every serving here stays at or under 25 g carbs, so a normal day lands around 75 g. Flip the <strong>🥑 Low-carb mode</strong> switch in the header and every other tab hides the recipes that go over that limit.</p>
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-700 mb-3">📅 Low Carb Meal Plan</h3>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 mb-8 space-y-3">
+            <p><strong>Breakfast (~3 g carbs):</strong> <a href="#lc-egg-cups" class="text-blue-600 underline font-semibold hover:text-blue-800">Mushroom, Spinach &amp; Feta Egg Cups</a></p>
+            <p><strong>AM Snack (&lt;1 g):</strong> 1 Hard Boiled Egg</p>
+            <p><strong>Lunch (~10 g):</strong> <a href="#lc-caesar" class="text-blue-600 underline font-semibold hover:text-blue-800">Chicken Caesar Crunch Bowl</a> <em>or</em> <a href="#lc-shrimp" class="text-blue-600 underline font-semibold hover:text-blue-800">Garlic-Lemon Shrimp &amp; Zoodles</a></p>
+            <p><strong>PM Snack (~20 g):</strong> <a href="#lc-chia" class="text-blue-600 underline font-semibold hover:text-blue-800">Raspberry Chia Protein Pudding</a> <em>(replaces the 48 g Tropical Fruit Bowl)</em></p>
+            <p><strong>Supper (~20-23 g):</strong> <a href="#lc-lasagna" class="text-blue-600 underline font-semibold hover:text-blue-800">Onion-Sheet Lasagna</a>, <a href="#lc-taco" class="text-blue-600 underline font-semibold hover:text-blue-800">Turkey Taco Bowl</a>, <em>or</em> <a href="#lc-cabbage" class="text-blue-600 underline font-semibold hover:text-blue-800">Cabbage Roll Skillet</a></p>
+            <p><strong>Late Snack (~17 g):</strong> <a href="#lc-mousse" class="text-blue-600 underline font-semibold hover:text-blue-800">Chocolate Peanut Butter Protein Mousse</a> <em>(popcorn is ~12 g for 2 cups. Parmesan crisps or pork rinds are the low-carb crunch)</em></p>
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-700 mb-3">📖 Low Carb Recipes</h3>
+        <div class="space-y-6 mb-8">
+
+            <div id="lc-lasagna" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🧅 Onion-Sheet Lasagna</h4>
+                <p class="text-sm text-gray-500 mb-3">Real lasagna: meaty tomato sauce, creamy spinach-ricotta, melted mozzarella. The noodles are boiled onion layers, which turn silky and slightly sweet. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 8 squares (9×13 pan)</span></p>
+                <div class="tip-box"><strong>Make it or break it:</strong> onions hold a lot of water. Dry the sheets (steps 1-2) and cook the sauce until a spoon leaves a trail, or the pan floods. Honest carb note: onions are about 9 g carbs per 100 g, so a square is ~23 g total (~19 g net). Strict keto? Swap the onion sheets for salted, pressed zucchini slices.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <h5 class="font-semibold text-blue-600 mb-2">Onion Sheets</h5>
+                        <ul class="list-disc pl-5 text-sm space-y-1">
+                            <li data-yz="Spanish onions|4 large|1100 g|440">4 large Spanish onions (about 2½ lb / 1.1 kg)</li>
+                        </ul>
+                        <h5 class="font-semibold text-blue-600 mt-3 mb-2">Meat Sauce</h5>
+                        <ul class="list-disc pl-5 text-sm space-y-1">
+                            <li data-yz="Lean ground beef (93%)|1 lb|454 g|680">1 lb 93% lean ground beef (or 99% lean ground turkey)</li>
+                            <li data-yz="Mushrooms|8 oz|227 g|50">8 oz mushrooms, finely chopped</li>
+                            <li data-yz="Fresh garlic|4 cloves|12 g|18">4 cloves garlic, minced</li>
+                            <li data-yz="Crushed tomatoes|14 oz can|398 g|130">1 can (14 oz / 398 mL) crushed tomatoes, no sugar added</li>
+                            <li data-yz="Tomato paste|2 tbsp|32 g|26">2 tbsp tomato paste</li>
+                            <li data-yz="Italian seasoning, salt &amp; pepper|as listed|as listed|10">2 tsp Italian seasoning, 1 tsp salt, ½ tsp pepper</li>
+                        </ul>
+                        <h5 class="font-semibold text-blue-600 mt-3 mb-2">Spinach-Ricotta Filling</h5>
+                        <ul class="list-disc pl-5 text-sm space-y-1">
+                            <li data-yz="Part-skim ricotta|2 cups|492 g|684">2 cups part-skim ricotta</li>
+                            <li data-yz="Whole egg|1 large|50 g|72">1 large egg</li>
+                            <li data-yz="Grated Parmesan|1/2 cup|50 g|215">½ cup grated Parmesan, divided</li>
+                            <li data-yz="Baby spinach|4 cups|120 g|28">4 cups baby spinach, wilted and squeezed dry</li>
+                            <li data-yz="Nutmeg|1 pinch|0.5 g|2">Pinch of nutmeg, salt and pepper</li>
+                        </ul>
+                        <h5 class="font-semibold text-blue-600 mt-3 mb-2">Topping</h5>
+                        <ul class="list-disc pl-5 text-sm space-y-1">
+                            <li data-yz="Part-skim mozzarella|6 oz|170 g|432">1½ cups (6 oz) shredded part-skim mozzarella</li>
+                            <li>Zero-point non-stick cooking spray</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold text-blue-600 mb-2">Instructions</h5>
+                        <ol class="list-decimal pl-5 text-sm space-y-1">
+                            <li><strong>Make the sheets:</strong> Peel the onions and trim both ends. Cut one slit from the top down to the core of each. Boil in salted water for 12-15 minutes until the layers turn translucent and a knife slides in easily. Cool for 5 minutes, then peel the layers off one at a time. Each wide, curved layer is a noodle. Keep the 5 or so wide outer layers per onion. Chop the small inner cores for the sauce.</li>
+                            <li><strong>Dry the sheets:</strong> Pat dry, lay them flat on a parchment-lined sheet pan, and roast at 400°F for 8 minutes to drive off moisture. Lower the oven to 375°F.</li>
+                            <li><strong>Meat sauce:</strong> In a sprayed skillet, brown the beef with the chopped onion cores and mushrooms for 8-10 minutes until the liquid has cooked off. Add garlic for 1 minute, then the tomatoes, paste, and seasonings. Simmer 15 minutes until thick.</li>
+                            <li><strong>Filling:</strong> Mix the ricotta, egg, ¼ cup Parmesan, chopped spinach, nutmeg, salt, and pepper.</li>
+                            <li><strong>Assemble</strong> in a sprayed 9×13 pan: thin smear of sauce, then onion sheets (overlap them about ¼ inch), half the filling, and ⅓ of the remaining sauce. Repeat once more. Finish with a final layer of sheets, the last of the sauce, the mozzarella, and the remaining ¼ cup Parmesan.</li>
+                            <li><strong>Bake</strong> covered with foil at 375°F for 35 minutes, then uncovered 15 minutes until bubbling and spotty golden.</li>
+                            <li><strong>Rest 20 minutes</strong> before cutting into 8 squares. It sets as it cools. Chilled overnight it slices cleanly, reheats in the microwave in 2 minutes, and freezes well.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lc-egg-cups" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🍳 Mushroom, Spinach &amp; Feta Egg Cups</h4>
+                <p class="text-sm text-gray-500 mb-3">Grab-and-reheat breakfast that tastes like a diner omelet. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 12 cups (6 breakfasts of 2)</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> Cook the mushrooms dry first. Same lesson as the scramble: raw mushrooms release water in the oven and make spongy, weepy eggs.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">
+                        <li data-yz="Whole eggs|12 large|600 g|864">12 large eggs</li>
+                        <li data-yz="Baby spinach|1 1/2 cups|45 g|10">1½ cups baby spinach, chopped</li>
+                        <li data-yz="Mushrooms|1 cup|70 g|15">1 cup mushrooms, finely diced</li>
+                        <li data-yz="Crumbled feta|1/2 cup|75 g|200">½ cup crumbled feta (or sharp cheddar)</li>
+                        <li data-yz="Red onion|1/4 cup|40 g|15">¼ cup red onion, finely diced</li>
+                        <li data-yz="Garlic powder, salt &amp; pepper|as listed|as listed|5">½ tsp garlic powder, salt and pepper to taste</li>
+                        <li>Zero-point non-stick cooking spray</li>
+                    </ul></div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Preheat oven to 375°F and spray a 12-cup muffin tin (silicone liners work best).</li>
+                        <li>Sauté the mushrooms and onion in a dry non-stick pan for 4 minutes until the liquid is gone.</li>
+                        <li>Whisk the eggs with garlic powder, salt, and pepper.</li>
+                        <li>Divide the vegetables, spinach, and feta among the cups, then pour in the egg until ¾ full.</li>
+                        <li>Bake 18-20 minutes until puffed and set. Cool completely before lidding.</li>
+                        <li>Keeps 5 days in the fridge (reheat 30-40 seconds) or 2 months in the freezer.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-caesar" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🥗 Chicken Caesar Crunch Bowl</h4>
+                <p class="text-sm text-gray-500 mb-3">Creamy Greek-yogurt Caesar with baked Parmesan crisps in place of croutons. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 4 lunches</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> Pack the romaine, dressing, and crisps separately and assemble at lunch. The crisps stay crunchy at room temperature for 3 days.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <h5 class="font-semibold text-blue-600 mb-2">Bowl</h5>
+                        <ul class="list-disc pl-5 text-sm space-y-1">
+                            <li data-yz="Cooked chicken breast|1 lb cooked|454 g|740">1 lb cooked Juicy All-Purpose Chicken (Week 7 method), sliced, about 4 oz per bowl</li>
+                            <li data-yz="Romaine lettuce|10 cups|470 g|80">2 romaine hearts, chopped (about 10 cups)</li>
+                            <li data-yz="Cherry tomatoes|1 cup|150 g|27">1 cup cherry tomatoes, halved</li>
+                            <li data-yz="Grated Parmesan|1/2 cup|50 g|215">½ cup grated Parmesan, for the crisps</li>
+                        </ul>
+                        <h5 class="font-semibold text-blue-600 mt-3 mb-2">Caesar Dressing</h5>
+                        <ul class="list-disc pl-5 text-sm space-y-1">
+                            <li data-yz="Nonfat Greek yogurt|1 cup|245 g|130">1 cup fat-free plain Greek yogurt</li>
+                            <li data-yz="Dijon mustard|2 tbsp|30 g|30">2 tbsp Dijon mustard (check it has 0 g sugar)</li>
+                            <li data-yz="Lemon juice|3 tbsp|45 mL|10">3 tbsp lemon juice</li>
+                            <li data-yz="Worcestershire sauce|2 tsp|10 mL|6">2 tsp Worcestershire sauce</li>
+                            <li data-yz="Fresh garlic|2 cloves|6 g|9">2 cloves garlic, grated</li>
+                            <li data-yz="Anchovy paste|1 tsp|5 g|8">1 tsp anchovy paste <em>(optional, but it is the Caesar flavour)</em></li>
+                            <li data-yz="Grated Parmesan|1/4 cup|25 g|108">¼ cup grated Parmesan</li>
+                            <li data-yz="Black pepper|to taste|as listed|0">Black pepper, plus 1-2 tbsp water to thin</li>
+                        </ul>
+                    </div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li><strong>Crisps:</strong> Heat the oven to 400°F. On parchment, pile ½ cup Parmesan into 16 small mounds, 1 tbsp-ish each, spaced apart. Bake 5-6 minutes until golden. Cool until crisp.</li>
+                        <li><strong>Dressing:</strong> Whisk all dressing ingredients until smooth and thin to a pourable consistency.</li>
+                        <li><strong>Pack:</strong> Divide romaine and tomatoes into 4 containers, top with chicken. Put dressing in 4 small jars and crisps in a bag.</li>
+                        <li><strong>Eat:</strong> Pour, toss, and crumble 4 crisps over the top.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-shrimp" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🍤 Garlic-Lemon Shrimp &amp; Zoodles</h4>
+                <p class="text-sm text-gray-500 mb-3">Shrimp scampi flavour with zucchini noodles instead of pasta. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 4 servings</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> Zoodles go from perfect to soggy in about 30 seconds. Warm them for 60-90 seconds only, and for meal prep keep them raw in a separate container. Toss everything together in a hot pan or microwave for 60 seconds at serving time.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">
+                        <li data-yz="Shrimp, raw|1 1/2 lb|680 g|580">1½ lb large shrimp, peeled and deveined</li>
+                        <li data-yz="Zucchini noodles|4 medium|680 g|115">4 medium zucchini, spiralized</li>
+                        <li data-yz="Cherry tomatoes|2 cups|300 g|54">2 cups cherry tomatoes</li>
+                        <li data-yz="Fresh garlic|5 cloves|15 g|22">5 cloves garlic, sliced</li>
+                        <li data-yz="Lemon|1 whole|60 g|17">1 lemon, zested and juiced</li>
+                        <li data-yz="Olive oil|1 tbsp|14 g|120">1 tbsp olive oil</li>
+                        <li data-yz="Grated Parmesan|1/4 cup|25 g|108">¼ cup grated Parmesan</li>
+                        <li data-yz="Red pepper flakes, herbs, salt &amp; pepper|as listed|as listed|5">½ tsp red pepper flakes, handful of basil or parsley, salt and pepper</li>
+                    </ul></div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Heat the oil in a large skillet over medium-high. Season the shrimp and sear 2 minutes per side until pink. Remove to a plate.</li>
+                        <li>Add garlic and pepper flakes for 30 seconds, then the tomatoes. Cook 2-3 minutes until they start to burst.</li>
+                        <li>Add the lemon juice and zest, scraping up the browned bits.</li>
+                        <li>Toss in the zoodles for 60-90 seconds, just until warm.</li>
+                        <li>Return the shrimp, then finish with Parmesan and herbs.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-taco" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🌮 Turkey Taco Bowls</h4>
+                <p class="text-sm text-gray-500 mb-3">All the taco flavour over cauliflower rice. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 4 suppers</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> Dry-sauté the cauliflower rice with no oil until the water cooks off. That is the difference between rice and mush. Skip store taco-seasoning packets, which often add starch and sugar.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">
+                        <li data-yz="Ground turkey (99% lean)|1 lb|454 g|480">1 lb 99% fat-free ground turkey</li>
+                        <li data-yz="Onion|1 medium|150 g|45">1 medium onion, diced</li>
+                        <li data-yz="Bell pepper|1 medium|150 g|30">1 bell pepper, diced</li>
+                        <li data-yz="Riced cauliflower|5 cups|500 g|125">5 cups riced cauliflower</li>
+                        <li data-yz="Fat-free salsa|3/4 cup|180 g|60">¾ cup fat-free salsa</li>
+                        <li data-yz="Taco seasoning (homemade)|about 2 tbsp|20 g|35">Taco seasoning: 1 tbsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, ½ tsp garlic powder, ½ tsp oregano, 1 tsp salt</li>
+                        <li data-yz="Shredded cheddar|1/2 cup|57 g|228">½ cup shredded cheddar</li>
+                        <li data-yz="Avocado|1 large|200 g|240">1 ripe avocado, diced</li>
+                        <li data-yz="Romaine lettuce|2 cups|94 g|15">2 cups shredded romaine</li>
+                        <li data-yz="Lime juice|1 lime|30 mL|10">Juice of 1 lime and fresh cilantro</li>
+                    </ul></div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Cook the cauliflower rice in a dry non-stick pan 5-6 minutes until tender and dry. Season with salt and a squeeze of lime.</li>
+                        <li>In a sprayed skillet, brown the turkey with the onion and pepper for 8 minutes. Stir in the taco seasoning and salsa and simmer 5 minutes until thick.</li>
+                        <li>Divide cauliflower rice into 4 containers and top with turkey.</li>
+                        <li>Pack the cheese, lettuce, and avocado separately (or add them fresh at serving) and finish with lime and cilantro.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-cabbage" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🥬 Unstuffed Cabbage Roll Skillet</h4>
+                <p class="text-sm text-gray-500 mb-3">Wilno-style cabbage roll flavour without the rolling or the rice. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 4 suppers</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> The splash of vinegar at the end is what makes it taste like a real cabbage roll. Add it last and taste.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">
+                        <li data-yz="Lean ground beef (93%)|1 lb|454 g|680">1 lb 93% lean ground beef</li>
+                        <li data-yz="Onion|1 medium|150 g|45">1 medium onion, diced</li>
+                        <li data-yz="Green cabbage|6 cups|450 g|112">½ head green cabbage, chopped (about 6 cups)</li>
+                        <li data-yz="Riced cauliflower|3 cups|300 g|75">3 cups riced cauliflower</li>
+                        <li data-yz="Tomato sauce, no salt added|1 cup|245 g|60">1 cup (8 oz) no-salt-added tomato sauce</li>
+                        <li data-yz="Tomato paste|1 tbsp|16 g|13">1 tbsp tomato paste</li>
+                        <li data-yz="Fresh garlic|3 cloves|9 g|13">3 cloves garlic, minced</li>
+                        <li data-yz="Worcestershire sauce|1 tbsp|15 mL|13">1 tbsp Worcestershire sauce</li>
+                        <li data-yz="Apple cider vinegar|1 tbsp|15 mL|3">1 tbsp apple cider vinegar</li>
+                        <li data-yz="Low-sodium beef broth|1 cup|240 mL|15">1 cup low-sodium beef broth</li>
+                        <li data-yz="Paprika, thyme, salt &amp; pepper|as listed|as listed|10">1 tsp smoked paprika, ½ tsp thyme, salt and pepper</li>
+                    </ul></div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Brown the beef and onion in a large deep skillet or Dutch oven, 8 minutes. Add the garlic for 1 minute.</li>
+                        <li>Stir in the tomato sauce, paste, broth, Worcestershire, and spices, then pile in the cabbage.</li>
+                        <li>Cover and simmer 15 minutes until the cabbage is nearly tender.</li>
+                        <li>Stir in the cauliflower rice and simmer uncovered 8 more minutes until the sauce thickens.</li>
+                        <li>Finish with the vinegar, adjust salt and pepper, and divide into 4 containers. Freezes well.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-chia" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🫐 Raspberry Chia Protein Pudding</h4>
+                <p class="text-sm text-gray-500 mb-3">Creamy and filling, and the swap for the 48 g-carb Tropical Fruit Bowl. About 9 g net carbs because chia is mostly fibre. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 1 jar</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> Make 3-4 jars at once on prep day. It needs at least 2 hours to set and keeps 4 days.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">
+                        <li data-yz="Chia seeds|2 tbsp|27 g|133">2 tbsp chia seeds</li>
+                        <li data-yz="Nonfat Greek yogurt|1/2 cup|123 g|65">½ cup fat-free plain Greek yogurt</li>
+                        <li data-yz="Unsweetened almond milk|1/2 cup|120 mL|15">½ cup unsweetened almond milk</li>
+                        <li data-yz="Raspberries|1/4 cup|31 g|16">¼ cup raspberries</li>
+                        <li data-yz="Vanilla extract|1/2 tsp|2.5 mL|6">½ tsp vanilla extract</li>
+                        <li data-yz="Granulated stevia|1/2 tsp|2 g|0">½ tsp granulated stevia, to taste</li>
+                    </ul></div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Whisk the chia, yogurt, almond milk, vanilla, and stevia in a jar.</li>
+                        <li>Wait 5 minutes and whisk again to break up clumps.</li>
+                        <li>Fold in half the raspberries (lightly crushed), top with the rest, and refrigerate at least 2 hours.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-mousse" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🍫 Chocolate Peanut Butter Protein Mousse</h4>
+                <p class="text-sm text-gray-500 mb-3">Dessert-level payoff in 2 minutes with 30 g of protein. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 1 serving</span></p>
+                <div class="tip-box"><strong>Pro Tip:</strong> Freeze it for 30 minutes and it scoops like soft-serve.</div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">
+                        <li data-yz="Nonfat Greek yogurt|1 cup|245 g|130">1 cup fat-free plain Greek yogurt</li>
+                        <li data-yz="Unsweetened cocoa powder|1 tbsp|5 g|12">1 tbsp unsweetened cocoa powder</li>
+                        <li data-yz="Powdered peanut butter|2 tbsp|12 g|60">2 tbsp powdered peanut butter</li>
+                        <li data-yz="Vanilla extract|1/2 tsp|2.5 mL|6">½ tsp vanilla extract</li>
+                        <li data-yz="Granulated stevia|1 tsp|4 g|0">Stevia to taste</li>
+                    </ul></div>
+                    <div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Whisk everything together vigorously for a full minute until smooth and fluffy.</li>
+                        <li>Chill 15 minutes (or freeze 30 minutes) and eat.</li>
+                    </ol></div>
+                </div>
+            </div>
+
+            <div id="lc-snacks" class="bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
+                <h4 class="text-xl font-bold mb-1">🥜 Low-Carb Snack Roster</h4>
+                <p class="text-sm text-gray-500 mb-3">Carbs are approximate per serving. Check labels on jerky, deli meat, and yogurt for hidden sugar.</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <ul class="list-disc pl-5 text-sm space-y-1">
+                        <li><strong>Hard-boiled egg:</strong> 78 kcal · 0.6 g</li>
+                        <li><strong>Greek-yogurt deviled eggs</strong> (2 halves, yogurt + Dijon): 80 kcal · 1 g</li>
+                        <li><strong>String cheese:</strong> 80 kcal · 1 g</li>
+                        <li><strong>Turkey &amp; cheese roll-ups</strong> with a pickle spear: 100 kcal · 2 g</li>
+                        <li><strong>Baked Parmesan crisps</strong> (4): 54 kcal · 0.5 g</li>
+                        <li><strong>Cucumber &amp; celery</strong> with ½ cup Greek-yogurt ranch: 70 kcal · 8 g</li>
+                        <li><strong>Pickles &amp; olives:</strong> 0-1 g</li>
+                    </ul>
+                    <ul class="list-disc pl-5 text-sm space-y-1">
+                        <li><strong>Almonds</strong> (1 oz): 165 kcal · 6 g (3 net)</li>
+                        <li><strong>Celery + 1 tbsp natural peanut butter:</strong> 100 kcal · 5 g</li>
+                        <li><strong>½ cup cottage cheese</strong> + cucumber + everything-bagel seasoning: 90 kcal · 6 g</li>
+                        <li><strong>½ cup raspberries</strong> + 2 tbsp Greek yogurt: 55 kcal · 8 g</li>
+                        <li><strong>Beef jerky</strong> (≤3 g sugar per serving): 90 kcal · 3 g</li>
+                        <li><strong>85% dark chocolate</strong> (2 squares): 120 kcal · 7 g</li>
+                        <li><strong>Roasted seaweed snacks:</strong> 25 kcal · 1 g</li>
+                    </ul>
+                </div>
+                <div class="tip-box mt-4"><strong>Quick swaps for your current snacks:</strong> Apple (~25 g) → ½ cup berries (~8 g). Banana (~27 g) → string cheese. Popcorn, 2 cups (~12 g) → Parmesan crisps or pork rinds. Tropical Fruit Bowl (48 g) → Raspberry Chia Pudding (20 g).</div>
+            </div>
+
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-700 mb-3">🛒 Low Carb Shopping List</h3>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-bold text-gray-700 bg-gray-100 p-2 rounded mb-2">Proteins &amp; Dairy</h4>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>2 dozen eggs</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>2 lb 93% lean ground beef (lasagna + cabbage skillet)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>1 lb 99% fat-free ground turkey</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>6 boneless skinless chicken breasts</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>1½ lb large shrimp</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Part-skim ricotta (2 cups) &amp; part-skim mozzarella (6 oz)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Feta &amp; sharp cheddar</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Parmesan wedge (for grating)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Large tub fat-free plain Greek yogurt</span></label>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-700 bg-gray-100 p-2 rounded mb-2">Produce</h4>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>4 large Spanish onions + 1 red onion + 2 medium onions</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>2 romaine hearts</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Baby spinach (large tub)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Mushrooms (about 1½ lb)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>4 zucchini</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Cherry tomatoes (3 cups)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Cauliflower: 2 heads or 4 bags riced</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>½ green cabbage, 2 bell peppers, 1 avocado</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Garlic, lemons, limes, cilantro, basil or parsley</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Raspberries</span></label>
+                </div>
+                <div class="md:col-span-2">
+                    <h4 class="font-bold text-gray-700 bg-gray-100 p-2 rounded mb-2">Pantry</h4>
+                    <div class="grid md:grid-cols-2 gap-1">
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Chia seeds</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Unsweetened almond milk</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Crushed tomatoes (14 oz), tomato paste, no-salt tomato sauce</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Fat-free salsa &amp; low-sodium beef broth</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Olive oil, apple cider vinegar</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Dijon (0 g sugar), Worcestershire, anchovy paste</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Powdered peanut butter &amp; unsweetened cocoa</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Stevia &amp; vanilla extract</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Chili powder, cumin, smoked paprika, Italian seasoning, oregano, red pepper flakes, nutmeg</span></label>
+                        <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Almonds, string cheese, jerky, 85% dark chocolate (snacks)</span></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ═══════════════════════════════════════════ SYSTEM RULES -->
     <div id="rules" class="tab-content">
         <h2 class="text-2xl font-bold mb-6 text-gray-800">System Rules</h2>
@@ -1191,6 +1536,7 @@
                     <li><strong>Decision Fatigue:</strong> Rely entirely on the pre-packed containers made on Sunday.</li>
                     <li><strong>The Snack Anchors:</strong> Apples, Hard Boiled Eggs, and 2oz portioned cups of nuts/popcorn.</li>
                     <li><strong>The Potatoes Rule:</strong> Real potatoes (yellow, russet, sweet) are fully allowed. Keep it simple but tasty.</li>
+                    <li><strong>Low-Carb Mode:</strong> The 🥑 switch in the header hides every recipe over 25 g carbs per serving and strikes it out of the meal plans. The <a href="#" onclick="openTab('lowcarb', document.querySelector('[data-tab=lowcarb]')); return false;" class="text-blue-600 underline font-semibold hover:text-blue-800">Low Carb tab</a> has full replacement meals and snacks.</li>
                     <li><strong>The 8:15 PM Sleep Payload:</strong> Melatonin timed-release, 2x Mag Bisglycinate, 1x Omega 3-6-9. CPAP dock. No late night oatmeal.</li>
                     <li><strong>Drinks Rule:</strong> Coke Zero before 2PM. Bubly whenever. Calorie-Free Cran to break up the water boredom.</li>
                     <li><strong>The "Trailer/Weekend" Rule:</strong> Stick to the pre-packed main containers, but budget for a "fun not piggy" treat (e.g., 1 butter tart, small bowl Pringles).</li>
@@ -1727,8 +2073,11 @@
         'w4-muffins': [130, 4, 27, 2, '2 muffins', '6', '2 muffins per batch serving: oats, banana, almond milk, egg whites, granulated stevia'], 'w4-shrimp': [350, 35, 47, 2, '1/4 recipe', '4', '6 oz shrimp, sweet potato, peppers, onion, cooking spray'], 'w4-shepherds': [420, 37, 56, 3, '1/4 recipe', '4', '99% turkey, potato, corn, cottage cheese, broth'], 'w4-tropical': [295, 28, 48, 0, '1 bowl', '1', '1 cup fat-free cottage cheese, pineapple, apple'], 'w4-buffalo': [95, 12, 12, 0, '1 snack', '1', '1/2 cup nonfat Greek yogurt, hot sauce, 1 cup vegetables'],
         'w5-oatmeal': [170, 5, 33, 3, '1 bowl', '1', '1/2 cup dry oats + 1 tsp maple syrup'], 'w5-scramble': [220, 19, 4, 15, '1/4 recipe', '4', '3 eggs, tomato, spinach, cooking spray'], 'w5-fiesta': [410, 49, 37, 8, '1 chicken breast + 1/4 salad', '4', 'chicken breast, yogurt-parmesan coating, black beans, corn, vegetables'], 'w5-tropical': [295, 28, 48, 0, '1 bowl', '1', '1 cup fat-free cottage cheese, pineapple, apple'],
         'w6-muffins': [130, 4, 27, 2, '2 muffins', '6', '2 muffins per batch serving: oats, banana, almond milk, egg whites, granulated stevia'], 'w6-chicken': [210, 35, 2, 6, '1 chicken breast', '4', '6 oz chicken breast with 1 tbsp parmesan per serving'], 'w6-greek-salad': [270, 28, 18, 11, '1 prepared bowl', '4', '1/2 chicken breast, vegetables, olives, optional feta, vinegar dressing'], 'w6-veggies': [80, 4, 17, 1, '1/4 recipe', '4', 'zucchini, peppers, tomatoes, onion, cooking spray'], 'w6-cucumber': [50, 4, 9, 0, '1/4 recipe', '4', 'cucumber, fat-free Greek yogurt, fat-free mayo'], 'w6-tropical': [295, 28, 48, 0, '1 bowl', '1', '1 cup fat-free cottage cheese, pineapple, apple'], 'w6-ranch': [115, 12, 14, 0, '1 snack', '1', '1/2 cup nonfat Greek yogurt + 1 cup raw vegetables'],
-        'w7-oatmeal': [170, 5, 33, 3, '1 bowl', '1', '1/2 cup dry oats + 1 tsp maple syrup'], 'w7-chicken': [130, 25, 0, 3, '1 of 8 portions', '8', '3 oz cooked all-purpose chicken breast'], 'w7-garlic-sauce': [35, 6, 3, 0, '1/4 cup', '4', 'fat-free Greek yogurt or cottage cheese, garlic, lemon'], 'w7-bowl': [260, 30, 23, 5, '1 prepared bowl', '4', 'all-purpose chicken breast, vegetables, 1/4 cup garlic sauce, pickles, beets'], 'w7-potatoes': [230, 5, 52, 0, '1/4 recipe', '4', '1 medium potato, spices, cooking spray'], 'w7-tropical': [295, 28, 48, 0, '1 bowl', '1', '1 cup fat-free cottage cheese, pineapple, apple']
+        'w7-oatmeal': [170, 5, 33, 3, '1 bowl', '1', '1/2 cup dry oats + 1 tsp maple syrup'], 'w7-chicken': [130, 25, 0, 3, '1 of 8 portions', '8', '3 oz cooked all-purpose chicken breast'], 'w7-garlic-sauce': [35, 6, 3, 0, '1/4 cup', '4', 'fat-free Greek yogurt or cottage cheese, garlic, lemon'], 'w7-bowl': [260, 30, 23, 5, '1 prepared bowl', '4', 'all-purpose chicken breast, vegetables, 1/4 cup garlic sauce, pickles, beets'], 'w7-potatoes': [230, 5, 52, 0, '1/4 recipe', '4', '1 medium potato, spices, cooking spray'],         'w7-tropical': [295, 28, 48, 0, '1 bowl', '1', '1 cup fat-free cottage cheese, pineapple, apple'],
+                'lc-lasagna': [345, 30, 23, 15, '1 square (1/8 pan)', '8', '4 large onions, 93% beef, mushrooms, crushed tomatoes, part-skim ricotta, egg, spinach, mozzarella, Parmesan'], 'lc-egg-cups': [185, 15, 3, 13, '2 egg cups', '6', '12 eggs, spinach, mushrooms, feta, red onion'], 'lc-caesar': [340, 50, 10, 10, '1 prepared bowl', '4', '4 oz cooked chicken, romaine, tomatoes, Greek-yogurt Caesar dressing, Parmesan crisps'], 'lc-shrimp': [255, 40, 12, 8, '1/4 recipe', '4', '6 oz raw shrimp, zucchini, cherry tomatoes, olive oil, Parmesan'], 'lc-taco': [315, 36, 20, 12, '1/4 recipe', '4', '99% turkey, cauliflower rice, salsa, cheddar, avocado, vegetables'], 'lc-cabbage': [255, 28, 19, 9, '1/4 recipe', '4', '93% beef, cabbage, cauliflower rice, tomato sauce, broth'], 'lc-chia': [230, 16, 20, 10, '1 jar', '1', '2 tbsp chia, Greek yogurt, almond milk, raspberries'], 'lc-mousse': [205, 30, 17, 2, '1 serving', '1', '1 cup Greek yogurt, cocoa, powdered peanut butter']
     };
+
+            const LOW_CARB_MAX = 25; // grams of carbs per logged serving
 
     const dailyPlans = {
         week1: { total: 1158, meals: [['Breakfast', 170], ['AM snack: hard-boiled egg', 78], ['Lunch: Southwest Chicken Bowl', 300], ['PM snack: Tropical Fruit Bowl', 295], ["Supper: Dan's Chili", 250], ['Late snack: popcorn', 65]] },
@@ -1737,7 +2086,8 @@
         week4: { total: 1360, meals: [['Breakfast: 2 Sweet Banana-Oat Muffins', 130], ['AM snack: Buffalo dip & vegetables', 95], ['Lunch: Shrimp & Sweet Potato Hash', 350], ['PM snack: Tropical Fruit Bowl', 295], ["Supper: Shepherd's Pie", 420], ['Late snack: popcorn', 70]] },
         week5: { total: 1243, meals: [['Breakfast', 170], ['AM snack: hard-boiled egg', 78], ['Lunch: Egg Scramble', 220], ['PM snack: Tropical Fruit Bowl', 295], ['Supper: Melt Chicken & Fiesta Salad', 410], ['Late snack: popcorn', 70]] },
         week6: { total: 1170, meals: [['Breakfast: 2 Sweet Banana-Oat Muffins', 130], ['AM snack: ranch & vegetables', 115], ['Lunch: Greek Salad Bowl', 270], ['PM snack: Tropical Fruit Bowl', 295], ['Supper: Chicken + Mediterranean Vegetables', 290], ['Late snack: popcorn', 70]] },
-        week7: { total: 1168, meals: [['Breakfast', 170], ['AM snack: hard-boiled egg', 78], ['Lunch: Shawarma Bowl', 260], ['PM snack: Tropical Fruit Bowl', 295], ['Supper: Chicken, potatoes & garlic sauce', 295], ['Late snack: popcorn', 70]] }
+        week7: { total: 1168, meals: [['Breakfast', 170], ['AM snack: hard-boiled egg', 78], ['Lunch: Shawarma Bowl', 260], ['PM snack: Tropical Fruit Bowl', 295], ['Supper: Chicken, potatoes & garlic sauce', 295], ['Late snack: popcorn', 70]] },
+        lowcarb: { total: 1383, meals: [['Breakfast: Mushroom, Spinach & Feta Egg Cups', 185], ['AM snack: hard-boiled egg', 78], ['Lunch: Chicken Caesar Crunch Bowl', 340], ['PM snack: Raspberry Chia Protein Pudding', 230], ['Supper: Onion-Sheet Lasagna', 345], ['Late snack: Chocolate PB Protein Mousse', 205]] }
     };
 
     const yazioModal = document.createElement('div');
@@ -1843,7 +2193,11 @@
         notice.textContent = 'Amounts and calories are recipe-batch planning estimates. Add them as a YAZIO recipe, then set its yield to the serving count above. Where the original recipe is flexible, use the listed amount as a starting point and scan your exact brand or weigh it in grams.';
         const table = document.createElement('div');
         table.className = 'overflow-x-auto border border-slate-200 rounded';
-        const ingredientRows = [...card.querySelectorAll('.grid > div:first-child li')].map(item => yazioIngredientInfo(item.textContent.trim()));
+        const ingredientRows = [...card.querySelectorAll('.grid > div:first-child li')].map(item => {
+            if (!item.dataset.yz) return yazioIngredientInfo(item.textContent.trim());
+            const [name, imperial, metric, itemCalories] = item.dataset.yz.split('|');
+            return [name, imperial, metric, Number(itemCalories)];
+        });
         table.innerHTML = `<table class="w-full text-left text-xs text-slate-700"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-2">Ingredient</th><th class="p-2">Imperial</th><th class="p-2">Metric</th><th class="p-2 text-right">kcal</th></tr></thead><tbody>${ingredientRows.map(([name, imperial, metric, itemCalories]) => `<tr class="border-t border-slate-100"><td class="p-2">${name}</td><td class="p-2">${imperial}</td><td class="p-2">${metric}</td><td class="p-2 text-right font-bold">${itemCalories}</td></tr>`).join('')}</tbody></table>`;
         content.append(intro, nutritionChips(calories, protein, carbs, fat), estimate, ingredientsTitle, notice, table);
         openYazioModal(title, content);
@@ -1873,10 +2227,12 @@
         const [calories, protein, carbs, fat, portion, servings, yazioIngredients] = data;
         const card = document.getElementById(id);
         if (!card) return;
+        const carbsHigh = carbs > LOW_CARB_MAX;
+        card.classList.toggle('lc-high', carbsHigh);
         const heading = card.querySelector('h4').textContent.replace(/\s*\(.+\)\s*$/, '').trim();
         const panel = document.createElement('div');
         panel.className = 'nutrition-panel';
-        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-green-900 text-sm">YAZIO estimate <span class="font-normal text-green-800">per ${portion} · recipe makes ${servings} serving${servings === '1' ? '' : 's'}</span></p><p class="text-xs text-green-800 mt-1">Recipe basis: ${yazioIngredients}.</p></div><button type="button" class="yazio-copy">YAZIO</button></div><div class="flex flex-wrap gap-2 mt-3"><span class="nutrition-chip">${calories} kcal</span><span class="nutrition-chip">Protein ${protein} g</span><span class="nutrition-chip">Carbs ${carbs} g</span><span class="nutrition-chip">Fat ${fat} g</span></div>`;
+        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-green-900 text-sm">YAZIO estimate <span class="font-normal text-green-800">per ${portion} · recipe makes ${servings} serving${servings === '1' ? '' : 's'}</span></p><p class="text-xs text-green-800 mt-1">Recipe basis: ${yazioIngredients}.</p></div><button type="button" class="yazio-copy">YAZIO</button></div><div class="flex flex-wrap gap-2 mt-3"><span class="nutrition-chip">${calories} kcal</span><span class="nutrition-chip">Protein ${protein} g</span>        <span class="nutrition-chip ${carbsHigh ? 'lc-chip-high' : ''}">Carbs ${carbs} g</span><span class="nutrition-chip">Fat ${fat} g</span></div>`;
         panel.querySelector('button').addEventListener('click', () => openRecipeSetup(heading, data, card));
         card.querySelector('.grid').before(panel);
     });
@@ -1922,6 +2278,38 @@
         value.textContent = ` · ~${match[1]} kcal`;
         row.lastElementChild.append(value);
     });
+
+    // Low-carb mode: strike high-carb recipes out of the meal plans and explain what is hidden on each week tab.
+    const lowCarbTab = document.querySelector('[data-tab="lowcarb"]');
+    document.querySelectorAll('.tab-content:not(#lowcarb) p a[href^="#w"]').forEach(link => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target || !target.classList.contains('lc-high')) return;
+        link.classList.add('lc-skip');
+        const note = document.createElement('span');
+        note.className = 'lc-note';
+        note.textContent = ` (over ${LOW_CARB_MAX} g carbs)`;
+        link.after(note);
+    });
+
+    Object.keys(dailyPlans).filter(id => id !== 'lowcarb').forEach(weekId => {
+        const week = document.getElementById(weekId);
+        const cards = week.querySelectorAll('.recipe-card');
+        const hidden = week.querySelectorAll('.recipe-card.lc-high').length;
+        const banner = document.createElement('div');
+        banner.className = 'lc-banner items-center justify-between gap-3 flex-wrap rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 mb-6 text-sm text-emerald-900';
+        banner.innerHTML = `<span>🥑 <strong>Low-carb mode:</strong> ${hidden} of ${cards.length} recipes on this tab are over ${LOW_CARB_MAX} g carbs and hidden.</span><button type="button" class="bg-emerald-700 text-white font-semibold rounded px-3 py-1 hover:bg-emerald-800">See the Low Carb plan</button>`;
+        banner.querySelector('button').addEventListener('click', () => openTab('lowcarb', lowCarbTab));
+        week.querySelector('h3').before(banner);
+    });
+
+    const lowCarbToggle = document.getElementById('lc-toggle');
+    function setLowCarb(on) {
+        document.body.classList.toggle('lowcarb', on);
+        lowCarbToggle.setAttribute('aria-checked', String(on));
+        try { localStorage.setItem('lowCarb', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+    }
+    lowCarbToggle.addEventListener('click', () => setLowCarb(!document.body.classList.contains('lowcarb')));
+    try { setLowCarb(localStorage.getItem('lowCarb') === '1'); } catch (e) { /* storage unavailable */ }
 </script>
 </body>
 </html>
