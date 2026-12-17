@@ -47,6 +47,10 @@
         body.lowcarb .lc-gone { display: none; }
         .lc-panel { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; padding: 0.85rem 1rem; border-radius: 0.375rem; margin: 0.8rem 0 1rem; font-size: 0.875rem; color: #064e3b; }
         .lc-panel .nutrition-chip { border-color: #a7f3d0; color: #065f46; }
+        .lc-toggle.sb-toggle[aria-checked="true"] { background: #d97706; }
+        .sb-only { display: none; }
+        body.smallbatch .sb-only { display: block; }
+        .sb-panel { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; padding: 0.85rem 1rem; border-radius: 0.375rem; margin: 0.8rem 0 1rem; font-size: 0.875rem; color: #78350f; }
     </style>
 </head>
 <body class="bg-gradient-to-b from-slate-50 to-blue-50 text-gray-800 font-sans min-h-screen">
@@ -59,7 +63,7 @@
 </div>
 <header class="text-white shadow-lg sticky top-0 z-50 px-6 py-3" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%); border-bottom: 2px solid rgba(59,130,246,0.5);">
     <div class="max-w-5xl mx-auto">
-    <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-11 gap-2">
         <button onclick="openTab('week1',this)" class="tab-btn active text-white outline-none py-2 px-1 text-center">
             <span class="btn-emoji">🍗</span><span class="btn-label">Week 1</span>
         </button>
@@ -84,6 +88,9 @@
         <button onclick="openTab('week8',this)" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
             <span class="btn-emoji">🎲</span><span class="btn-label">Week 8</span>
         </button>
+        <button onclick="openTab('grabngo',this)" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
+            <span class="btn-emoji">🧀</span><span class="btn-label">Grab n Go</span>
+        </button>
         <button onclick="openTab('rules',this)" class="tab-btn text-blue-100 outline-none py-2 px-1 text-center">
             <span class="btn-emoji">⚙️</span><span class="btn-label">Rules</span>
         </button>
@@ -91,7 +98,10 @@
             <span class="btn-emoji">🍟</span><span class="btn-label">Restaurants</span>
         </button>
     </div>
-    <div class="mt-2 flex justify-end">
+    <div class="mt-2 flex flex-wrap justify-end gap-2">
+        <button type="button" id="sb-toggle" class="lc-toggle sb-toggle text-white outline-none" role="switch" aria-checked="false" title="Halve every batch recipe so one lunch dish and one supper dish feed 1-2 people">
+            <span class="lc-track"></span><span>👥 Small batch (1–2 people)</span>
+        </button>
         <button type="button" id="lc-toggle" class="lc-toggle text-white outline-none" role="switch" aria-checked="false" title="Show the low-carb version of every meal in every week">
             <span class="lc-track"></span><span>🥑 Low-carb mode</span>
         </button>
@@ -1395,6 +1405,62 @@
         </div>
     </div>
 
+    <!-- ═══════════════════════════════════════════ GRAB N GO -->
+    <div id="grabngo" class="tab-content">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-400 text-white rounded-xl p-6 mb-8 shadow-md">
+            <h2 class="text-2xl font-bold mb-2">🧀 Grab n Go: Low-Carb Snack Boxes</h2>
+            <p class="text-amber-50">Pack them on Sunday, grab them on your way out. Every box here is low-carb (about 100–250 kcal and under 12 g of carbs) and built around protein and a little fat so it actually holds you until the next meal. Swap any AM or PM snack in the weeks for one of these.</p>
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-700 mb-3">🧭 How to Build a Box That Fills You Up</h3>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 mb-8">
+            <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700">
+                <li><strong>Protein first:</strong> eggs, chicken, tuna, deli turkey, cottage cheese, and Greek yogurt keep you full the longest.</li>
+                <li><strong>Add a little fat:</strong> cheese, almonds, olives, or guacamole is what turns a nibble into a snack that lasts.</li>
+                <li><strong>Add crunch for free:</strong> cucumber, celery, radishes, and bell pepper strips cost almost nothing in calories or carbs.</li>
+                <li><strong>Really hungry?</strong> Combine two boxes. 2 hard-boiled eggs plus a string cheese is about 240 kcal and 20 g of protein.</li>
+                <li><strong>Points:</strong> eggs, chicken, tuna, fat-free cottage cheese, and nonfat yogurt are zero-point in this plan. Cheese, salami, nuts, pork rinds, cream cheese, and guacamole are not. Each card is tagged, so check those against your own WW app.</li>
+                <li><strong>Peanut-free:</strong> check the labels on almonds, beef sticks, jerky, pork rinds, and guacamole for "may contain peanuts" or shared equipment.</li>
+                <li><strong>Keep it cold:</strong> use an ice pack for anything with cheese, eggs, fish, or deli meat that will sit for more than 2 hours.</li>
+            </ul>
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-700 mb-3">📖 Grab n Go Snacks</h3>
+        <div id="gg-cards" class="space-y-6 mb-8"></div>
+
+        <h3 class="text-xl font-bold text-gray-700 mb-3">🛒 Grab n Go Shopping List</h3>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-bold text-gray-700 bg-gray-100 p-2 rounded mb-2">Proteins &amp; Dairy</h4>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>1 dozen eggs</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Block of cheddar or Colby Jack (8 oz)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>String cheese &amp; mini Babybel</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Sliced Swiss &amp; mozzarella pearls</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Shredded Parmesan &amp; light cream cheese</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Fat-free cottage cheese &amp; nonfat Greek yogurt</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Low-sodium deli turkey &amp; plain deli ham (not honey)</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Salami or pepperoni slices</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Smoked salmon &amp; canned tuna in water</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Sugar-free beef sticks (peanut-free)</span></label>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-700 bg-gray-100 p-2 rounded mb-2">Produce &amp; Pantry</h4>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>English cucumbers &amp; celery</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Cherry tomatoes &amp; fresh basil</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Raspberries</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Olives &amp; dill pickle spears</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Almonds &amp; sliced almonds</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Plain pork rinds &amp; mini guacamole cups</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Frank's RedHot &amp; Dijon mustard</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Everything bagel seasoning</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Stevia &amp; vanilla extract</span></label>
+                    <label class="flex items-center space-x-2 mt-2 p-1"><input type="checkbox" class="w-4 h-4"><span>Cooked chicken breast (Week 7 method)</span></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ═══════════════════════════════════════════ SYSTEM RULES -->
     <div id="rules" class="tab-content">
         <h2 class="text-2xl font-bold mb-6 text-gray-800">System Rules</h2>
@@ -1404,9 +1470,10 @@
                 <ul class="list-disc pl-5 space-y-3 text-gray-700">
                     <li><strong>The Water Baseline:</strong> 3-5 jugs minimum a day. Flushes sodium, kills headaches, drops water weight.</li>
                     <li><strong>Decision Fatigue:</strong> Rely entirely on the pre-packed containers made on Sunday.</li>
-                    <li><strong>The Snack Anchors:</strong> Apples, Hard Boiled Eggs, and 2oz portioned cups of nuts/popcorn.</li>
+                    <li><strong>The Snack Anchors:</strong> Apples, Hard Boiled Eggs, and 2oz portioned cups of nuts/popcorn. Need more ideas? The Grab n Go tab has low-carb snack boxes.</li>
                     <li><strong>The Potatoes Rule:</strong> Real potatoes (yellow, russet, sweet) are fully allowed. Keep it simple but tasty.</li>
                     <li><strong>Low-Carb Mode:</strong> The 🥑 switch in the header turns every week into a low-carb week. The meal plan, the recipes themselves (ingredients, steps, and YAZIO numbers), the daily calorie snapshot, the shopping list, and the Restaurants tab all switch to the low-carb version, and a low-carb sweet appears at the bottom of the recipes. Aim for about 75–85 g of carbs a day. Hungry? Add ¼ avocado, a cheese stick, or an extra egg.</li>
+                    <li><strong>Small-Batch Mode:</strong> The 👥 switch in the header halves every batch recipe (4 servings becomes 2, 12 muffins becomes 6, and so on) so one lunch dish and one supper dish a week feed 1–2 people. Single-serving recipes (breakfasts, snacks, sweets) are not changed: make one per person. It works together with Low-Carb Mode. Buy the smallest pack of each ingredient on the shopping list and use the rest the next week.</li>
                     <li><strong>Peanut-Free:</strong> Nothing in this plan uses peanuts or peanut butter. Check the labels on chocolate, granola bars, and sauces, since many are made on shared equipment.</li>
                     <li><strong>30-Second Low-Carb Sweet Fixes:</strong> Sugar-free Jell-O with a spoonful of whipped cream (~1 g). 1 square of 85% dark chocolate (~3 g). ½ cup fat-free cottage cheese with cinnamon and stevia (~6 g). A handful of frozen raspberries straight from the freezer (~4 g).</li>
                     <li><strong>The 8:15 PM Sleep Payload:</strong> Melatonin timed-release, 2x Mag Bisglycinate, 1x Omega 3-6-9. CPAP dock. No late night oatmeal.</li>
@@ -2052,7 +2119,10 @@
     }
 
     function openRecipeSetup(title, data, card) {
-        const [calories, protein, carbs, fat, portion, servings, yazioIngredients] = data;
+        const [calories, protein, carbs, fat, portion, fullServings, yazioIngredients] = data;
+        const factor = batchFactor(card.id);
+        const rowFactor = smallBatchPerPortion.includes(card.id) ? 1 : factor;
+        const servings = String(Number(fullServings) * factor);
         const content = document.createElement('div');
         const intro = document.createElement('p');
         intro.className = 'text-sm text-slate-600';
@@ -2065,16 +2135,24 @@
         ingredientsTitle.textContent = 'Batch ingredient planning ledger';
         const notice = document.createElement('p');
         notice.className = 'text-xs text-slate-500 mb-3';
-        notice.textContent = 'Amounts and calories are recipe-batch planning estimates. Add them as a YAZIO recipe, then set its yield to the serving count above. Where the original recipe is flexible, use the listed amount as a starting point and scan your exact brand or weigh it in grams.';
+        notice.textContent = `${factor < 1 ? 'Small-batch mode is on, so these amounts are for the halved recipe. ' : ''}Amounts and calories are recipe-batch planning estimates. Add them as a YAZIO recipe, then set its yield to the serving count above. Where the original recipe is flexible, use the listed amount as a starting point and scan your exact brand or weigh it in grams.`;
         const table = document.createElement('div');
         table.className = 'overflow-x-auto border border-slate-200 rounded';
         const lowCarbOn = document.body.classList.contains('lowcarb');
         const ingredientRows = [...card.querySelectorAll('.grid > div:first-child li')]
             .filter(item => !item.classList.contains(lowCarbOn ? 'lc-gone' : 'lc-add'))
             .map(item => {
-                if (!item.dataset.yz) return yazioIngredientInfo(item.textContent.trim());
-                const [name, imperial, metric, itemCalories] = item.dataset.yz.split('|');
-                return [name, imperial, metric, Number(itemCalories)];
+                let row;
+                if (item.dataset.yz) {
+                    const [name, imperial, metric, itemCalories] = item.dataset.yz.split('|');
+                    row = [name, imperial, metric, Number(itemCalories)];
+                } else {
+                    // The ledger amounts describe the full recipe, so read the unscaled ingredient text.
+                    const base = item.dataset.sbBase ? htmlText(item.dataset.sbBase) : item.textContent.trim();
+                    row = yazioIngredientInfo(base);
+                    if (row[0] === base) row[0] = item.textContent.trim();
+                }
+                return rowFactor < 1 ? [row[0], scaleAmount(row[1]), scaleAmount(row[2]), Math.round(row[3] * rowFactor)] : row;
             });
         table.innerHTML = `<table class="w-full text-left text-xs text-slate-700"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-2">Ingredient</th><th class="p-2">Imperial</th><th class="p-2">Metric</th><th class="p-2 text-right">kcal</th></tr></thead><tbody>${ingredientRows.map(([name, imperial, metric, itemCalories]) => `<tr class="border-t border-slate-100"><td class="p-2">${name}</td><td class="p-2">${imperial}</td><td class="p-2">${metric}</td><td class="p-2 text-right font-bold">${itemCalories}</td></tr>`).join('')}</tbody></table>`;
         content.append(intro, nutritionChips(calories, protein, carbs, fat), estimate, ingredientsTitle, notice, table);
@@ -2101,6 +2179,69 @@
         openYazioModal(`${weekId.replace('week', 'Week ')} daily plan`, content);
     }
 
+    // Grab n Go snack boxes. Each entry feeds both the recipe card and the YAZIO estimate table, so the numbers live in one place.
+    // ing is [text, "name|imperial|metric|kcal" for the YAZIO ledger].
+    const grabAndGo = [
+        { id: 'gg-eggs', icon: '🥚', title: 'Hard-Boiled Eggs', desc: 'The snack anchor. Boil a batch on Sunday and the week of grab-and-go is sorted.', pill: 'Makes: 12 eggs · serving = 2 eggs', pts: 'Zero-point food', nut: [156, 13, 1, 11], portion: '2 eggs', servings: '6', basis: '2 large hard-boiled eggs',
+            ing: [['12 large eggs', 'Whole eggs|12 large|600 g|936'], ['Salt, pepper, or everything bagel seasoning', 'Seasoning|to taste|to taste|0']],
+            steps: ['Lower the eggs gently into boiling water and cook 10 minutes (9 for a softer yolk).', 'Move them to ice water for 5 minutes so the shells slip off.', 'Keep them unpeeled in the fridge, up to 7 days. Peel as you go.', 'Pack 2 per container with a pinch of seasoning.'] },
+        { id: 'gg-cheese', icon: '🧀', title: 'Cheese Cube Cup', desc: 'Cheddar cubes with cucumber rounds. Cheese is the filling part, so full-fat is fine here.', pill: 'Makes: 1 cup', pts: 'Cheese has points', nut: [178, 10, 2, 14], portion: '1 cup', servings: '1', basis: '1 1/2 oz cheddar or Colby Jack, cucumber rounds',
+            ing: [['1½ oz cheddar or Colby Jack, cut into ½-inch cubes (about ⅓ cup)', 'Cheddar or Colby Jack|1 1/2 oz|42 g|170'], ['A handful of cucumber rounds or celery sticks', 'Cucumber|1/2 cup|52 g|8']],
+            steps: ['On Sunday, cube a whole block of cheese and portion about ⅓ cup (1½ oz) into each small container.', 'Tuck the cucumber rounds in beside the cheese for crunch.', 'Keeps 5 days in the fridge.'] },
+        { id: 'gg-box', icon: '🍱', title: 'Cheese & Salami Snack Box', desc: 'A grown-up lunchable: cheese, salami, olives, and crunch. Salty, savory, and very filling.', pill: 'Makes: 1 box', pts: 'Cheese & salami have points', nut: [253, 13, 4, 21], portion: '1 box', servings: '1', basis: '1 oz cheddar, 1 oz salami, 5 olives, cucumber',
+            ing: [['1 oz cheddar, cubed', 'Cheddar cheese|1 oz|28 g|115'], ['1 oz salami or pepperoni slices', 'Salami|1 oz|28 g|105'], ['5 olives, patted dry', 'Olives|5 olives|20 g|25'], ['A few cucumber rounds', 'Cucumber|1/2 cup|52 g|8']],
+            steps: ['Fold or roll the salami and pack it with the cheese and olives in a small container or bento box.', 'Add the cucumber rounds on the side so the olives and salami do not make them soggy.', 'Make 3 or 4 on Sunday. Keeps 4 days in the fridge.'] },
+        { id: 'gg-rollups', icon: '🥓', title: 'Turkey & Swiss Roll-Ups', desc: 'Four little rolls with a pickle crunch inside. High in protein and ready in 3 minutes.', pill: 'Makes: 1 snack', pts: 'Swiss has points', nut: [175, 21, 4, 7], portion: '4 roll-ups', servings: '1', basis: '4 slices deli turkey, 1 slice Swiss, 1 dill pickle spear',
+            ing: [['4 slices low-sodium deli turkey breast', 'Deli turkey breast|4 slices|56 g|90'], ['1 slice Swiss cheese', 'Swiss cheese|1 slice|21 g|80'], ['1 dill pickle spear', 'Dill pickle|1 spear|35 g|5'], ['Yellow mustard (optional)', 'Yellow mustard|1 tsp|5 g|0']],
+            steps: ['Cut the Swiss into 4 strips and the pickle spear into 4 sticks.', 'Lay a strip of cheese and a pickle stick on each turkey slice, add a dab of mustard, and roll up tight.', 'Pack the rolls seam side down. Keeps 3 days in the fridge.'] },
+        { id: 'gg-string', icon: '🌰', title: 'String Cheese & Almonds', desc: 'The easiest snack in the book. The almonds add crunch and staying power.', pill: 'Makes: 1 snack', pts: 'Cheese & almonds have points', nut: [165, 10, 4, 13], portion: '1 snack', servings: '1', basis: '1 string cheese, 12 almonds',
+            ing: [['1 string cheese stick', 'String cheese|1 stick|28 g|80'], ['12 almonds (about ½ oz)', 'Almonds|12 almonds|14 g|85']],
+            steps: ['Count the almonds into a small bag or container. Twelve is the serving, and they are easy to overeat.', 'Pack the string cheese in with them.', 'Check the almond label for "may contain peanuts" and pick a peanut-free brand.'] },
+        { id: 'gg-meatstick', icon: '🥩', title: 'Beef Stick & Mini Cheese', desc: 'Shelf-stable protein for the truck, the trailer, or the bottom of a bag.', pill: 'Makes: 1 snack', pts: 'Beef stick & cheese have points', nut: [240, 19, 1, 18], portion: '1 snack', servings: '1', basis: '1 sugar-free beef stick, 2 mini Babybel',
+            ing: [['1 sugar-free beef stick (about 1 oz)', 'Beef stick|1 stick|28 g|100'], ['2 mini Babybel cheeses', 'Babybel Original|2 pieces|40 g|140']],
+            steps: ['Pick a stick with 1 g of sugar or less. Many jerky flavours are sweetened with brown sugar or teriyaki.', 'Check for a peanut-free label, since some jerky is made on shared equipment.', 'Use an ice pack if the cheese will sit for more than 2 hours.'] },
+        { id: 'gg-cottage', icon: '🍅', title: 'Cottage Cheese & Tomato Cup', desc: 'Savory, creamy, and one of the highest-protein snacks in the plan.', pill: 'Makes: 1 cup', pts: 'Zero-point foods', nut: [137, 22, 11, 1], portion: '1 cup', servings: '1', basis: '3/4 cup fat-free cottage cheese, 5 cherry tomatoes',
+            ing: [['¾ cup fat-free cottage cheese', 'Fat-free cottage cheese|3/4 cup|170 g|120'], ['5 cherry tomatoes, halved', 'Cherry tomatoes|5 tomatoes|85 g|15'], ['½ tsp everything bagel seasoning or black pepper', 'Everything bagel seasoning|1/2 tsp|1 g|2']],
+            steps: ['Spoon the cottage cheese into a container and top with the tomatoes and seasoning.', 'Pack a spoon. Keeps 4 days in the fridge.'] },
+        { id: 'gg-yogurt', icon: '🍓', title: 'Berry Greek Yogurt Jar', desc: 'The sweet one. Thick yogurt, raspberries, and a few almonds for crunch.', pill: 'Makes: 1 jar', pts: 'Almonds have points', nut: [146, 19, 11, 3], portion: '1 jar', servings: '1', basis: '3/4 cup nonfat Greek yogurt, raspberries, sliced almonds',
+            ing: [['¾ cup nonfat plain Greek yogurt', 'Nonfat Greek yogurt|3/4 cup|183 g|100'], ['¼ cup raspberries', 'Raspberries|1/4 cup|31 g|16'], ['1 tbsp sliced almonds', 'Sliced almonds|1 tbsp|5 g|30'], ['Stevia and a splash of vanilla, to taste', 'Stevia and vanilla|to taste|to taste|0']],
+            steps: ['Stir the stevia and vanilla into the yogurt.', 'Layer the yogurt and raspberries in a jar. Pack the almonds in a tiny container and sprinkle them on at snack time so they stay crunchy.', 'Keeps 3 days in the fridge.'] },
+        { id: 'gg-tuna', icon: '🐟', title: 'Tuna Salad Celery Boats', desc: 'Creamy tuna salad made with yogurt instead of mayo. About 25 g of protein.', pill: 'Makes: 1 snack', pts: 'Zero-point foods', nut: [139, 25, 5, 1], portion: '1 snack', servings: '1', basis: '1 can tuna, 2 tbsp Greek yogurt, Dijon, pickle, celery',
+            ing: [['1 can (5 oz) tuna in water, drained', 'Tuna in water, drained|1 can (5 oz)|142 g|100'], ['2 tbsp nonfat plain Greek yogurt', 'Nonfat Greek yogurt|2 tbsp|30 g|16'], ['1 tsp Dijon mustard', 'Dijon mustard|1 tsp|5 g|3'], ['1 tbsp chopped dill pickle', 'Dill pickle|1 tbsp|10 g|2'], ['3 celery stalks, cut into sticks', 'Celery|3 stalks|120 g|18']],
+            steps: ['Mix the tuna, yogurt, Dijon, and pickle until creamy.', 'Spoon it into a small container and pack the celery on the side.', 'Scoop it onto the celery at snack time. Keeps 3 days in the fridge.'] },
+        { id: 'gg-chicken', icon: '🍗', title: 'Buffalo Chicken Bites', desc: 'Cold chicken cubes with a quick buffalo yogurt dip. The biggest protein hit of the bunch.', pill: 'Makes: 1 snack', pts: 'Zero-point foods', nut: [205, 37, 4, 4], portion: '1 snack', servings: '1', basis: '4 oz cooked chicken breast, Greek yogurt, hot sauce, celery',
+            ing: [['4 oz cooked chicken breast, cubed (Week 7 method)', 'Cooked chicken breast|4 oz|113 g|175'], ['2 tbsp nonfat plain Greek yogurt', 'Nonfat Greek yogurt|2 tbsp|30 g|16'], ["1 tbsp Frank's RedHot", "Frank's RedHot|1 tbsp|15 mL|2"], ['2 celery stalks, cut into sticks', 'Celery|2 stalks|80 g|12']],
+            steps: ['Stir the yogurt and hot sauce together for a quick buffalo dip.', 'Pack the cold chicken cubes with the dip on the side, plus toothpicks.', 'Scoop the dip with the celery sticks. Keeps 4 days in the fridge.'] },
+        { id: 'gg-eggsalad', icon: '🥬', title: 'Egg Salad Lettuce Cups', desc: 'Uses the boiled eggs you already made. Creamy with no mayo.', pill: 'Makes: 1 snack', pts: 'Zero-point foods', nut: [177, 14, 3, 11], portion: '1 snack', servings: '1', basis: '2 hard-boiled eggs, Greek yogurt, Dijon, celery, romaine',
+            ing: [['2 hard-boiled eggs, chopped', 'Whole eggs|2 large|100 g|156'], ['1 tbsp nonfat plain Greek yogurt', 'Nonfat Greek yogurt|1 tbsp|15 g|8'], ['1 tsp Dijon mustard', 'Dijon mustard|1 tsp|5 g|3'], ['1 celery stalk, finely diced', 'Celery|1 stalk|40 g|6'], ['2 romaine leaves, for scooping', 'Romaine leaves|2 leaves|20 g|4'], ['Salt & pepper to taste', 'Salt and pepper|to taste|to taste|0']],
+            steps: ['Mash the eggs with the yogurt, Dijon, and celery. Season with salt and pepper.', 'Pack the egg salad in a container with the romaine leaves flat on the side.', 'Spoon it into the leaves at snack time. Keeps 3 days in the fridge.'] },
+        { id: 'gg-pickleham', icon: '🥒', title: 'Pickle & Ham Roll-Ups', desc: 'A deli-counter classic. Salty, tangy, and no bread.', pill: 'Makes: 1 snack', pts: 'Cream cheese has points', nut: [102, 11, 4, 5], portion: '1 snack', servings: '1', basis: '2 slices deli ham, 1 tbsp light cream cheese, 1 dill pickle spear',
+            ing: [['2 slices plain deli ham (not honey-glazed)', 'Deli ham|2 slices|56 g|60'], ['1 tbsp light cream cheese', 'Light cream cheese|1 tbsp|15 g|30'], ['1 large dill pickle spear', 'Dill pickle|1 large spear|60 g|12']],
+            steps: ['Spread the cream cheese over the ham slices.', 'Cut the pickle spear in half lengthwise, set half on each slice, and roll up tight.', 'Cut the rolls in half for bite-size pieces. Keeps 3 days in the fridge.'] },
+        { id: 'gg-skewers', icon: '🍅', title: 'Caprese Skewers', desc: 'Tomato, basil, and mozzarella on a toothpick. Fresh and light, with a little cheese for staying power.', pill: 'Makes: 6 skewers', pts: 'Mozzarella has points', nut: [140, 9, 5, 9], portion: '6 skewers', servings: '1', basis: 'mozzarella pearls, 6 cherry tomatoes, basil',
+            ing: [['⅓ cup mozzarella pearls (about 1½ oz)', 'Mozzarella pearls|1/3 cup|42 g|120'], ['6 cherry tomatoes', 'Cherry tomatoes|6 tomatoes|100 g|18'], ['6 fresh basil leaves', 'Fresh basil|6 leaves|3 g|2']],
+            steps: ['Thread a tomato, a basil leaf, and a mozzarella pearl onto each toothpick or short skewer.', 'Pack them in a single layer with a pinch of salt and pepper.', 'Keeps 2 days in the fridge.'] },
+        { id: 'gg-salmon', icon: '🍣', title: 'Smoked Salmon Cucumber Bites', desc: 'Looks fancy, takes 5 minutes. Cucumber rounds stand in for crackers.', pill: 'Makes: 1 snack', pts: 'Cream cheese has points', nut: [134, 13, 4, 8], portion: '1 snack', servings: '1', basis: '2 oz smoked salmon, 2 tbsp light cream cheese, cucumber',
+            ing: [['2 oz smoked salmon', 'Smoked salmon|2 oz|56 g|66'], ['2 tbsp light cream cheese', 'Light cream cheese|2 tbsp|30 g|60'], ['½ cup cucumber rounds (about 12)', 'Cucumber|1/2 cup|52 g|8'], ['Dill or lemon zest (optional)', 'Dill or lemon zest|to taste|to taste|0']],
+            steps: ['Slice the cucumber into ¼-inch rounds.', 'Top each round with a little cream cheese and a fold of smoked salmon.', 'Pack the bites in a flat container. Keeps 2 days in the fridge.'] },
+        { id: 'gg-crisps', icon: '🧀', title: 'Baked Parmesan Crisps', desc: 'Crunchy, salty, and made from one ingredient. Zero carbs to speak of. Good with a ranch or buffalo dip.', pill: 'Makes: 12 crisps · serving = 3 crisps', pts: 'Parmesan has points', nut: [108, 10, 1, 7], portion: '3 crisps', servings: '4', basis: '1/4 cup shredded Parmesan per serving',
+            ing: [['1 cup shredded Parmesan', 'Shredded Parmesan|1 cup|100 g|430'], ['Pinch of black pepper or garlic powder (optional)', 'Pepper or garlic powder|pinch|pinch|0']],
+            steps: ['Heat the oven to 400°F and line a sheet pan with parchment.', 'Drop heaping tablespoons of Parmesan onto the pan, flatten slightly, and leave 2 inches between them.', 'Bake 5–7 minutes, until golden and lacy. Watch them closely at the end.', 'Cool 5 minutes so they crisp, then store airtight up to 4 days.'] },
+        { id: 'gg-pork', icon: '🥑', title: 'Pork Rinds & Guac', desc: 'The crunchy, chip-style fix with zero carbs. Plain rinds only, since flavoured ones add sugar.', pill: 'Makes: 1 snack', pts: 'Pork rinds & guac have points', nut: [200, 18, 3, 14], portion: '1 snack', servings: '1', basis: '1 oz plain pork rinds, 2 tbsp guacamole',
+            ing: [['1 oz plain pork rinds (a big handful)', 'Plain pork rinds|1 oz|28 g|150'], ['2 tbsp guacamole (mini cup)', 'Guacamole|2 tbsp|30 g|50']],
+            steps: ['Portion the rinds into a small bag and pack the guacamole in its own cup so they stay crunchy.', 'Pick plain or salt and vinegar. Skip the BBQ flavours.', 'Check both labels for peanut-free.'] }
+    ];
+
+    const ggContainer = document.getElementById('gg-cards');
+    grabAndGo.forEach(g => {
+        nutrition[g.id] = [...g.nut, g.portion, g.servings, g.basis];
+        const card = document.createElement('div');
+        card.id = g.id;
+        card.className = 'recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32';
+        card.innerHTML = `<h4 class="text-xl font-bold mb-1">${g.icon} ${g.title}</h4><p class="text-sm text-gray-500 mb-3">${g.desc} <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">${g.pill}</span> <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">${g.pts}</span></p><div class="grid md:grid-cols-2 gap-4"><div><h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5><ul class="list-disc pl-5 text-sm space-y-1">${g.ing.map(([text, yz]) => `<li data-yz="${yz}">${text}</li>`).join('')}</ul></div><div><h5 class="font-semibold text-blue-600 mb-2">Instructions</h5><ol class="list-decimal pl-5 text-sm space-y-1">${g.steps.map(step => `<li>${step}</li>`).join('')}</ol></div></div>`;
+        ggContainer.append(card);
+    });
+
     Object.entries(nutrition).forEach(([id, data]) => {
         const [calories, protein, carbs, fat, portion, servings, yazioIngredients] = data;
         const card = document.getElementById(id);
@@ -2108,7 +2249,7 @@
         const heading = card.querySelector('h4').firstChild.textContent.replace(/\s*\(.+\)\s*$/, '').trim();
         const panel = document.createElement('div');
         panel.className = 'nutrition-panel';
-        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-green-900 text-sm">YAZIO estimate <span class="font-normal text-green-800">per ${portion} · recipe makes ${servings} serving${servings === '1' ? '' : 's'}</span></p><p class="text-xs text-green-800 mt-1">Recipe basis: ${yazioIngredients}.</p></div><button type="button" class="yazio-copy">YAZIO</button></div><div class="flex flex-wrap gap-2 mt-3"><span class="nutrition-chip">${calories} kcal</span><span class="nutrition-chip">Protein ${protein} g</span><span class="nutrition-chip">Carbs ${carbs} g</span><span class="nutrition-chip">Fat ${fat} g</span></div>`;
+        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-green-900 text-sm">YAZIO estimate <span class="font-normal text-green-800">per ${portion} · recipe makes <span class="sb-serv" data-n="${servings}">${servings} serving${servings === '1' ? '' : 's'}</span></span></p><p class="text-xs text-green-800 mt-1">Recipe basis: ${yazioIngredients}.</p></div><button type="button" class="yazio-copy">YAZIO</button></div><div class="flex flex-wrap gap-2 mt-3"><span class="nutrition-chip">${calories} kcal</span><span class="nutrition-chip">Protein ${protein} g</span><span class="nutrition-chip">Carbs ${carbs} g</span><span class="nutrition-chip">Fat ${fat} g</span></div>`;
         panel.querySelector('button').addEventListener('click', () => openRecipeSetup(heading, data, card));
         card.querySelector('.grid').before(panel);
     });
@@ -2296,7 +2437,7 @@
         const lcData = [tweak.kcal, tweak.protein, tweak.carbs, tweak.fat, portion, data[5], `low-carb version of this recipe (${tweak.name})`];
         const panel = document.createElement('div');
         panel.className = 'nutrition-panel lc-only';
-        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-green-900 text-sm">🥑 Low-carb YAZIO estimate <span class="font-normal text-green-800">per ${portion} · recipe makes ${data[5]} serving${data[5] === '1' ? '' : 's'}</span></p><p class="text-xs text-green-800 mt-1">Recipe basis: ${lcData[6]}.</p></div><button type="button" class="yazio-copy">YAZIO</button></div><div class="flex flex-wrap gap-2 mt-3"><span class="nutrition-chip">${tweak.kcal} kcal</span><span class="nutrition-chip">Protein ${tweak.protein} g</span><span class="nutrition-chip">Carbs ${tweak.carbs} g</span><span class="nutrition-chip">Fat ${tweak.fat} g</span></div>`;
+        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-bold text-green-900 text-sm">🥑 Low-carb YAZIO estimate <span class="font-normal text-green-800">per ${portion} · recipe makes <span class="sb-serv" data-n="${data[5]}">${data[5]} serving${data[5] === '1' ? '' : 's'}</span></span></p><p class="text-xs text-green-800 mt-1">Recipe basis: ${lcData[6]}.</p></div><button type="button" class="yazio-copy">YAZIO</button></div><div class="flex flex-wrap gap-2 mt-3"><span class="nutrition-chip">${tweak.kcal} kcal</span><span class="nutrition-chip">Protein ${tweak.protein} g</span><span class="nutrition-chip">Carbs ${tweak.carbs} g</span><span class="nutrition-chip">Fat ${tweak.fat} g</span></div>`;
         panel.querySelector('button').addEventListener('click', () => openRecipeSetup(tweak.name, lcData, card));
         original.before(panel);
         original.classList.add('lc-hide');
@@ -2347,6 +2488,190 @@
         shoppingHeading.after(lcShopping);
     });
 
+    // Small-batch mode: every recipe that makes 4 or more servings is halved, so one lunch dish and one supper dish feed 1-2 people.
+    // Single-serving recipes (breakfasts, snacks, sweets) are left alone: make one per person.
+    const SB_FACTOR = 0.5;
+    const smallBatchIds = Object.keys(nutrition).filter(id => Number(nutrition[id][5]) >= 4);
+    // These ingredient lists are already per portion, so only the yield changes.
+    const smallBatchPerPortion = ['w7-bowl'];
+    const batchFactor = id => document.body.classList.contains('smallbatch') && smallBatchIds.includes(id) ? SB_FACTOR : 1;
+
+    const FRACTIONS = [[0.125, '⅛', '1/8'], [0.25, '¼', '1/4'], [1 / 3, '⅓', '1/3'], [0.375, '⅜', '3/8'], [0.5, '½', '1/2'], [0.625, '⅝', '5/8'], [2 / 3, '⅔', '2/3'], [0.75, '¾', '3/4'], [0.875, '⅞', '7/8']];
+    const FRACTION_VALUES = Object.fromEntries(FRACTIONS.map(([value, char]) => [char, value]));
+
+    function parseQty(text) {
+        const mixed = text.match(/^(\d*)([½¼¾⅓⅔⅛⅜⅝⅞])$/);
+        return mixed ? (mixed[1] ? Number(mixed[1]) : 0) + FRACTION_VALUES[mixed[2]] : Number(text);
+    }
+
+    function formatQty(value, ascii) {
+        if (ascii && value >= 10) return String(Math.round(value));
+        let whole = Math.floor(value);
+        let rest = value - whole;
+        if (rest > 0.98) { whole += 1; rest = 0; }
+        if (rest < 0.02) return String(whole);
+        const hit = FRACTIONS.find(([fraction]) => Math.abs(fraction - rest) < 0.02);
+        if (!hit) return String(Math.round(value * 10) / 10);
+        const char = ascii ? hit[2] : hit[1];
+        return whole ? (ascii ? `${whole} ${char}` : `${whole}${char}`) : char;
+    }
+
+    // Halve one quantity (or a range). Cups that no longer divide cleanly become tablespoons, and tablespoons below 1 become teaspoons.
+    function halve(values, unit) {
+        let vals = values.map(value => value * SB_FACTOR);
+        const top = vals[vals.length - 1];
+        let outUnit = unit;
+        if (/^cups?$/.test(unit)) {
+            const clean = top >= 0.25 && (Math.abs(top * 4 - Math.round(top * 4)) < 0.01 || Math.abs(top * 3 - Math.round(top * 3)) < 0.01);
+            if (clean) outUnit = top > 1 ? 'cups' : 'cup';
+            else { vals = vals.map(value => Math.round(value * 32) / 2); outUnit = 'tbsp'; }
+        } else if (unit === 'tbsp' && top < 1) {
+            vals = vals.map(value => Math.round(value * 12) / 4);
+            outUnit = 'tsp';
+        } else if (/^lbs?$/.test(unit)) {
+            outUnit = top > 1 ? 'lbs' : 'lb';
+        }
+        return { vals, unit: outUnit };
+    }
+
+    const QTY_NUMBER = '(?:\\d*[½¼¾⅓⅔⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?)';
+    const QTY_PATTERN = new RegExp(`(~?)(${QTY_NUMBER})(?:\\s*([–-])\\s*(${QTY_NUMBER}))?(?:(\\s*)(cups?|tbsp|tsp|lbs?|oz|kg)\\b)?`, 'g');
+    const PLURALS = /\b(heads|bananas|tomatoes|cucumbers|peppers|handfuls|breasts|potatoes|cloves|stalks|eggs|whites|onions|lemons|limes|carrots|cans)\b/gi;
+
+    // The leading quantity of an ingredient line is always scaled. Later quantities are scaled only when they carry a unit,
+    // and "~1 tbsp per bowl" style amounts are left alone because they are already per portion.
+    function scaleIngredient(html) {
+        const lead = html.match(/^\s*(?:Optional:\s*|Juice of\s+)?/)[0].length;
+        let leading = null;
+        const scaled = html.replace(QTY_PATTERN, (match, tilde, first, dash, second, space, unit, offset) => {
+            const isLeading = offset === lead;
+            if (tilde || (!isLeading && !unit)) return match;
+            if (unit && /^\s+per\b/.test(html.slice(offset + match.length))) return match;
+            const original = [parseQty(first), ...(second ? [parseQty(second)] : [])];
+            const { vals, unit: outUnit } = halve(original, unit || '');
+            if (isLeading) leading = { top: vals[vals.length - 1], originalTop: original[original.length - 1], hadUnit: Boolean(unit) };
+            return vals.map(value => formatQty(value)).join(dash || '') + (unit ? space + outUnit : '');
+        });
+        if (!leading || leading.hadUnit || leading.top !== 1 || leading.originalTop <= 1) return scaled;
+        const cut = scaled.search(/[,(—]/);
+        const head = cut === -1 ? scaled : scaled.slice(0, cut);
+        const fixed = head.replace(PLURALS, word => /oes$/i.test(word) ? word.slice(0, -2) : word.slice(0, -1));
+        return fixed + (cut === -1 ? '' : scaled.slice(cut));
+    }
+
+    // Halve a yield pill such as "Yields: 4 lunches". The serving size after "serving =" stays as it is.
+    function scalePill(text) {
+        return text.replace(/(~?)(\d+)(\s+(?:lunch(?:es)?|suppers?|portions?|muffins?|egg cups|halves|pieces|breasts|sides|eggs|crisps|cup)\b)/g, (match, tilde, number, tail, offset) =>
+            /serving = $/.test(text.slice(0, offset)) ? match : tilde + formatQty(Number(number) * SB_FACTOR) + tail);
+    }
+
+    // Halve a YAZIO ledger amount such as "1 1/2 cups" or "454 g".
+    function scaleAmount(text) {
+        const match = text.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)|^\d+(?:\.\d+)?/);
+        if (!match) return text;
+        const value = match[2] ? (match[1] ? Number(match[1]) : 0) + Number(match[2]) / Number(match[3]) : Number(match[0]);
+        return formatQty(value * SB_FACTOR, true) + text.slice(match[0].length);
+    }
+
+    const htmlText = html => {
+        const holder = document.createElement('div');
+        holder.innerHTML = html;
+        return holder.textContent.trim();
+    };
+
+    // Step and description numbers that depend on the batch size. Card rules run before the shared ones.
+    const smallBatchRules = [
+        [/\b4 (containers|prep bowls|lunch containers|oven-safe containers|bowls)\b/g, '2 $1'],
+        [/the same 12-cup muffin tin/g, 'the same muffin tin (6 cups)'],
+        [/a 12-cup muffin tin/g, '6 cups of a muffin tin'],
+        [/between 12 cups/g, 'between 6 cups'],
+        [/between the 12 cups/g, 'between the 6 cups'],
+        [/Whisk bananas, almond milk, egg whites,/g, 'Whisk the banana, almond milk, egg white,']
+    ];
+    const smallBatchCardRules = {
+        'w4-shepherds': [[/a 9x9 baking dish/, 'an 8x8 baking dish']],
+        'w4-bark': [[/Break into 8 pieces/, 'Break into 4 pieces']],
+        'w6-chicken': [
+            [/Let all 4 breasts cool\. Slice 2 and store for Greek Salad lunches\. Keep 2 whole/, 'Let both breasts cool. Slice 1 and store for the Greek Salad lunches. Keep 1 whole'],
+            [/\(4 breasts\)/, '(2 breasts)'],
+            [/2 breasts sliced for Greek salad lunches, 2 kept whole/, '1 breast sliced for Greek salad lunches, 1 kept whole'],
+            [/divided across 4 breasts/, 'divided across 2 breasts']
+        ],
+        'w6-veggies': [[/Divide into 4 containers alongside the 4 whole supper chicken breasts/, 'Divide into 2 containers alongside the whole supper chicken breast']],
+        'w7-chicken': [[/Divide into 8 equal 3-oz portions\. Four go into cold lunch bowls; four pair/, 'Divide into 4 equal 3-oz portions. Two go into cold lunch bowls; two pair']],
+        'w7-potatoes': [[/Divide into 4 containers alongside the 4 shawarma/, 'Divide into 2 containers alongside the 2 shawarma']],
+        'w8-soup': [[/Roll into about 24 small meatballs/, 'Roll into about 12 small meatballs']]
+    };
+    // Ingredient lines with two quantities and no units, which the shared scaler cannot halve on its own.
+    const smallBatchIngredients = {
+        'w4-shrimp': [['4 cups cauliflower florets and 2 zucchini, chunked', '2 cups cauliflower florets and 1 zucchini, chunked']]
+    };
+    const smallBatchIntroRules = {
+        week6: [[/Four garlic parmesan chicken breasts/, 'Two garlic parmesan chicken breasts'], [/Two breasts get sliced/, 'One breast gets sliced'], [/The other two go whole/, 'The other goes whole']]
+    };
+
+    const smallUndo = [];
+    const restoreSmall = () => smallUndo.splice(0).forEach(undo => undo());
+    const applyRules = (text, rules) => rules.reduce((out, [pattern, replacement]) => out.replace(pattern, replacement), text);
+
+    function smallEdit(target, prop, transform) {
+        const before = target[prop];
+        const after = transform(before);
+        if (after === before) return false;
+        target[prop] = after;
+        smallUndo.push(() => { target[prop] = before; });
+        return true;
+    }
+
+    // Rewrite every batch recipe for the current mode. It always starts from restoreSmall(), so it works on top of low-carb swaps.
+    function applySmall() {
+        document.querySelectorAll('.sb-serv').forEach(span => {
+            const servings = Number(span.dataset.n) * batchFactor(span.closest('.recipe-card').id);
+            span.textContent = `${servings} serving${servings === 1 ? '' : 's'}`;
+        });
+        if (!document.body.classList.contains('smallbatch')) return;
+        smallBatchIds.forEach(id => {
+            const card = document.getElementById(id);
+            if (!card) return;
+            const rules = [...(smallBatchCardRules[id] || []), ...smallBatchRules];
+            const ingredients = new Set(smallBatchPerPortion.includes(id) ? [] : card.querySelectorAll('.grid > div:first-child li'));
+            card.querySelectorAll('li').forEach(item => {
+                const base = item.innerHTML;
+                const changed = smallEdit(item, 'innerHTML', html => {
+                    const ruled = applyRules(html, rules);
+                    if (!ingredients.has(item)) return ruled;
+                    const override = (smallBatchIngredients[id] || []).find(([original]) => original === html);
+                    return override ? override[1] : scaleIngredient(ruled);
+                });
+                if (changed) {
+                    item.dataset.sbBase = base;
+                    smallUndo.push(() => { delete item.dataset.sbBase; });
+                }
+            });
+            card.querySelectorAll('h5, .tip-box').forEach(element => smallEdit(element, 'innerHTML', html => applyRules(html, rules)));
+            const description = card.querySelector('h4 + p');
+            if (description && description.firstChild) smallEdit(description.firstChild, 'textContent', text => applyRules(text, rules));
+            const pill = card.querySelector('h4 + p span');
+            if (pill) smallEdit(pill, 'textContent', scalePill);
+        });
+        Object.entries(smallBatchIntroRules).forEach(([weekId, rules]) => {
+            smallEdit(document.querySelector(`#${weekId} > div > p`), 'innerHTML', html => applyRules(html, rules));
+        });
+    }
+
+    Object.keys(dailyPlans).forEach(weekId => {
+        const week = document.getElementById(weekId);
+        const banner = document.createElement('div');
+        banner.className = 'sb-panel sb-only';
+        banner.innerHTML = '<p><strong>👥 Small-batch mode is on.</strong> The lunch and supper dishes below are halved so each makes 2 portions, enough for 1–2 people. Breakfasts, snacks, and sweets are single servings, so make one per person.</p>';
+        week.querySelector('h3').before(banner);
+        const shoppingHeading = [...week.querySelectorAll('h3')].find(heading => heading.textContent.includes('Shopping List'));
+        const shoppingNote = document.createElement('div');
+        shoppingNote.className = 'sb-panel sb-only';
+        shoppingNote.innerHTML = '<p><strong>👥 Small-batch mode:</strong> the recipes use about half of these amounts. Buy the smallest pack of each item and use the rest next week.</p>';
+        shoppingHeading.after(shoppingNote);
+    });
+
     const restaurantLowCarb = {
         'Boston Pizza': 'Order the grilled chicken with double steamed veggies and skip any rice or potato. Or build the house salad with chicken and the vinaigrette on the side. Skip the pizza crust, and ask for no glaze or BBQ sauce (they are mostly sugar).',
         'Burger King': 'Whopper Jr. with no bun, no ketchup, and no mayo, eaten from a bowl or wrapped in lettuce. Add a side salad instead of fries. Nuggets are breaded (about 12 g carbs for 8), so skip them or eat half.',
@@ -2385,13 +2710,25 @@
     });
 
     const lowCarbToggle = document.getElementById('lc-toggle');
+    const smallBatchToggle = document.getElementById('sb-toggle');
     function setLowCarb(on) {
         document.body.classList.toggle('lowcarb', on);
+        restoreSmall();
         lcSwaps.forEach(swap => swap(on));
+        applySmall();
         lowCarbToggle.setAttribute('aria-checked', String(on));
         try { localStorage.setItem('lowCarb', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
     }
+    function setSmallBatch(on) {
+        document.body.classList.toggle('smallbatch', on);
+        restoreSmall();
+        applySmall();
+        smallBatchToggle.setAttribute('aria-checked', String(on));
+        try { localStorage.setItem('smallBatch', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+    }
     lowCarbToggle.addEventListener('click', () => setLowCarb(!document.body.classList.contains('lowcarb')));
+    smallBatchToggle.addEventListener('click', () => setSmallBatch(!document.body.classList.contains('smallbatch')));
+    try { setSmallBatch(localStorage.getItem('smallBatch') === '1'); } catch (e) { /* storage unavailable */ }
     try { setLowCarb(localStorage.getItem('lowCarb') === '1'); } catch (e) { /* storage unavailable */ }
 </script>
 </body>
