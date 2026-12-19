@@ -99,8 +99,8 @@
         </button>
     </div>
     <div class="mt-2 flex flex-wrap justify-end gap-2">
-        <button type="button" id="sb-toggle" class="lc-toggle sb-toggle text-white outline-none" role="switch" aria-checked="false" title="Halve every batch recipe so one lunch dish and one supper dish feed 1-2 people">
-            <span class="lc-track"></span><span>👥 Small batch (1–2 people)</span>
+        <button type="button" id="sb-toggle" class="lc-toggle sb-toggle text-white outline-none" role="switch" aria-checked="false"         title="Double every batch recipe so one lunch dish and one supper dish feed 2 people">
+                    <span class="lc-track"></span><span>👥 Double batch (2 people)</span>
         </button>
         <button type="button" id="lc-toggle" class="lc-toggle text-white outline-none" role="switch" aria-checked="false" title="Show the low-carb version of every meal in every week">
             <span class="lc-track"></span><span>🥑 Low-carb mode</span>
@@ -589,7 +589,7 @@
             <div id="w4-shepherds" class="recipe-card bg-white p-6 rounded-lg shadow border border-gray-200 scroll-mt-32">
                 <h4 class="text-xl font-bold mb-1">🥔 Zero-Point Shepherd's Pie</h4>
                 <p class="text-sm text-gray-500 mb-3">Real potato mash, real comfort food, zero points. <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">Yields: 4 suppers</span></p>
-                <div class="tip-box"><strong>Pro Tip:</strong> We're making REAL potato mash — not cauliflower. Blending fat-free cottage cheese instead of butter keeps it at zero points while maintaining a rich, silky texture that is genuinely great.</div>
+                <div class="tip-box"><strong>Pro Tip:</strong> We're making a REAL mash. Blending fat-free cottage cheese instead of butter keeps it at zero points while maintaining a rich, silky texture that is genuinely great.</div>
                 <div class="grid md:grid-cols-2 gap-4">
                     <div>
                         <h5 class="font-semibold text-blue-600 mb-2">Ingredients</h5>
@@ -1473,7 +1473,7 @@
                     <li><strong>The Snack Anchors:</strong> Apples, Hard Boiled Eggs, and 2oz portioned cups of nuts/popcorn. Need more ideas? The Grab n Go tab has low-carb snack boxes.</li>
                     <li><strong>The Potatoes Rule:</strong> Real potatoes (yellow, russet, sweet) are fully allowed. Keep it simple but tasty.</li>
                     <li><strong>Low-Carb Mode:</strong> The 🥑 switch in the header turns every week into a low-carb week. The meal plan, the recipes themselves (ingredients, steps, and YAZIO numbers), the daily calorie snapshot, the shopping list, and the Restaurants tab all switch to the low-carb version, and a low-carb sweet appears at the bottom of the recipes. Aim for about 75–85 g of carbs a day. Hungry? Add ¼ avocado, a cheese stick, or an extra egg.</li>
-                    <li><strong>Small-Batch Mode:</strong> The 👥 switch in the header halves every batch recipe (4 servings becomes 2, 12 muffins becomes 6, and so on) so one lunch dish and one supper dish a week feed 1–2 people. Single-serving recipes (breakfasts, snacks, sweets) are not changed: make one per person. It works together with Low-Carb Mode. Buy the smallest pack of each ingredient on the shopping list and use the rest the next week.</li>
+                    <li><strong>Double-Batch Mode:</strong> The 👥 switch in the header doubles every batch recipe (4 servings becomes 8, 12 muffins becomes 24, and so on) so one lunch dish and one supper dish a week feed 2 people. Single-serving recipes (breakfasts, snacks, sweets) are not changed: make one per person. It works together with Low-Carb Mode. Buy about twice the amount of each ingredient on the shopping list.</li>
                     <li><strong>Peanut-Free:</strong> Nothing in this plan uses peanuts or peanut butter. Check the labels on chocolate, granola bars, and sauces, since many are made on shared equipment.</li>
                     <li><strong>30-Second Low-Carb Sweet Fixes:</strong> Sugar-free Jell-O with a spoonful of whipped cream (~1 g). 1 square of 85% dark chocolate (~3 g). ½ cup fat-free cottage cheese with cinnamon and stevia (~6 g). A handful of frozen raspberries straight from the freezer (~4 g).</li>
                     <li><strong>The 8:15 PM Sleep Payload:</strong> Melatonin timed-release, 2x Mag Bisglycinate, 1x Omega 3-6-9. CPAP dock. No late night oatmeal.</li>
@@ -2079,7 +2079,6 @@
         if (text.includes('baking soda')) return ['Baking soda', '1/2 tsp', '2 g', 0];
         if (text.includes('vanilla extract')) return ['Vanilla extract', '1 tsp', '5 mL', 12];
         if (text.includes('chia')) return ['Chia seeds', '2 tbsp', '24 g', 117];
-        if (text.includes('cauliflower')) return [ingredient, '1 cup', '100 g', 25];
         if (text.includes('turnip') || text.includes('radish')) return [ingredient, '1 cup', '130 g', 35];
         if (text.includes('avocado')) return ['Avocado', '1 medium', '200 g', 320];
         if (text.includes('oatmeal')) return ['Rolled oats', '1/2 cup', '40 g', 150];
@@ -2111,7 +2110,7 @@
         if (text.includes('ketchup')) return ['Low-sugar ketchup', '1 tbsp', '15 g', 10];
         if (text.includes('vinegar') || text.includes('lemon') || text.includes('lime') || text.includes('hot sauce')) return [ingredient, '1 tbsp', '15 mL', 3];
         if (text.includes('pickles') || text.includes('beet')) return [ingredient, '1/2 cup', '75 g', 20];
-        if (text.includes('lettuce') || text.includes('spinach') || text.includes('arugula') || text.includes('cabbage')) return [ingredient, '2 cups', '60 g', 15];
+        if (text.includes('lettuce') || text.includes('romaine') || text.includes('spinach') || text.includes('arugula') || text.includes('cabbage')) return [ingredient, '2 cups', '60 g', 15];
         if (text.includes('mushroom') || text.includes('cucumber') || text.includes('celery') || text.includes('zucchini')) return [ingredient, '1 cup', '100 g', 20];
         if (text.includes('onion') || text.includes('pepper') || text.includes('tomato') || text.includes('carrot') || text.includes('corn')) return [ingredient, '1 cup', '150 g', 35];
         if (text.includes('garlic')) return ['Fresh garlic', '1 clove', '3 g', 4];
@@ -2135,7 +2134,7 @@
         ingredientsTitle.textContent = 'Batch ingredient planning ledger';
         const notice = document.createElement('p');
         notice.className = 'text-xs text-slate-500 mb-3';
-        notice.textContent = `${factor < 1 ? 'Small-batch mode is on, so these amounts are for the halved recipe. ' : ''}Amounts and calories are recipe-batch planning estimates. Add them as a YAZIO recipe, then set its yield to the serving count above. Where the original recipe is flexible, use the listed amount as a starting point and scan your exact brand or weigh it in grams.`;
+        notice.textContent = `${factor > 1 ? 'Double-batch mode is on, so these amounts are for the doubled recipe. ' : ''}Amounts and calories are recipe-batch planning estimates. Add them as a YAZIO recipe, then set its yield to the serving count above. Where the original recipe is flexible, use the listed amount as a starting point and scan your exact brand or weigh it in grams.`;
         const table = document.createElement('div');
         table.className = 'overflow-x-auto border border-slate-200 rounded';
         const lowCarbOn = document.body.classList.contains('lowcarb');
@@ -2152,7 +2151,7 @@
                     row = yazioIngredientInfo(base);
                     if (row[0] === base) row[0] = item.textContent.trim();
                 }
-                return rowFactor < 1 ? [row[0], scaleAmount(row[1]), scaleAmount(row[2]), Math.round(row[3] * rowFactor)] : row;
+                return rowFactor !== 1 ? [row[0], scaleAmount(row[1]), scaleAmount(row[2]), Math.round(row[3] * rowFactor)] : row;
             });
         table.innerHTML = `<table class="w-full text-left text-xs text-slate-700"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-2">Ingredient</th><th class="p-2">Imperial</th><th class="p-2">Metric</th><th class="p-2 text-right">kcal</th></tr></thead><tbody>${ingredientRows.map(([name, imperial, metric, itemCalories]) => `<tr class="border-t border-slate-100"><td class="p-2">${name}</td><td class="p-2">${imperial}</td><td class="p-2">${metric}</td><td class="p-2 text-right font-bold">${itemCalories}</td></tr>`).join('')}</tbody></table>`;
         content.append(intro, nutritionChips(calories, protein, carbs, fat), estimate, ingredientsTitle, notice, table);
@@ -2306,13 +2305,13 @@
 
     const lowCarbTweaks = {
         'w1-oatmeal': lcChia,
-        'w1-southwest': { name: 'Southwest Chicken & Cauli-Rice Bowl', kcal: 265, protein: 31, carbs: 16, fat: 8, text: 'Drop the black beans and corn, which are about 25 g of carbs a bowl. Use 1 cup riced cauliflower (microwave it 2 minutes first), ½ cup diced tomato and pepper, and ¼ sliced avocado, with the same salsa, lime, and cilantro.' },
+        'w1-southwest': { name: 'Southwest Chicken Salad Bowl', kcal: 250, protein: 31, carbs: 12, fat: 8, text: 'Drop the black beans and corn, which are about 25 g of carbs a bowl. Use 1 cup shredded romaine, ½ cup diced tomato and pepper, and ¼ sliced avocado, with the same salsa, lime, and cilantro.' },
         'w1-chili': { name: "Dan's Bean-Free Chili", kcal: 190, protein: 30, carbs: 15, fat: 2, text: 'Leave out the kidney beans. Add 1 cup diced zucchini and 1 cup chopped mushrooms to the pot with the other vegetables and simmer the same hour. The mushrooms give it the meaty bite the beans did.' },
         'w1-tropical': lcBerryBowl,
         'w2-muffins': lcEggCups('2 cups chopped spinach, 1 cup diced mushrooms, and ¼ cup crumbled feta'),
         'w2-ranch': lcDip('Ranch Dip', 100, 12, 9),
         'w2-balsamic': { name: 'Balsamic Chicken Bowl, No Beans', kcal: 230, protein: 31, carbs: 12, fat: 6, text: 'Skip the black beans, which are about 17 g a bowl. Double the cucumber and celery, add a handful of cherry tomatoes and arugula, and go lighter on the balsamic (3 g of carbs a tablespoon). Lean on lime juice and Italian seasoning for the rest.' },
-        'w2-hash': { name: 'Italian Egg & Cauliflower Hash', kcal: 300, protein: 22, carbs: 17, fat: 15, text: 'Swap the potatoes for 2 cups of small cauliflower florets. Diced radishes also work and crisp up very much like potatoes. Cook the cauliflower covered for 5 minutes in the sprayed pan, then uncover and brown it. Keep the onion, pepper, and 3 eggs.' },
+        'w2-hash': { name: 'Italian Egg & Radish Hash', kcal: 300, protein: 22, carbs: 17, fat: 15, text: 'Swap the potatoes for 2 cups of diced radishes, which crisp up very much like potatoes. Cook the radishes covered for 5 minutes in the sprayed pan, then uncover and brown them. Keep the onion, pepper, and 3 eggs.' },
         'w2-tropical': lcBerryBowl,
         'w3-oatmeal': lcChia,
         'w3-burger': { name: 'Burger Bowl, Sugar-Free Sauce', kcal: 345, protein: 34, carbs: 15, fat: 16, text: 'Make the secret sauce with 1 tbsp tomato paste and 1 tsp yellow mustard instead of the ketchup, and use dill pickles rather than sweet ones. Everything else stays the same.' },
@@ -2322,8 +2321,8 @@
         'w3-tropical': lcBerryBowl,
         'w4-muffins': lcEggCups('1 diced red pepper, 3 sliced green onions, and ¼ cup grated Parmesan'),
         'w4-buffalo': lcDip('Buffalo Dip', 85, 11, 9),
-        'w4-shrimp': { name: 'Lemon Garlic Shrimp & Cauliflower Hash', kcal: 280, protein: 36, carbs: 14, fat: 3, text: 'Roast about 4 cups of cauliflower florets and 2 chunked zucchini in place of the sweet potatoes. The cauliflower gets the 10-minute head start, and the peppers, onions, and shrimp follow the same schedule.' },
-        'w4-shepherds': { name: "Cauliflower-Topped Shepherd's Pie", kcal: 245, protein: 33, carbs: 20, fat: 3, text: 'Steam 2 large heads of cauliflower, press them dry in a towel, and mash with the blended cottage cheese instead of potatoes. In the filling, replace the corn with 1 cup chopped mushrooms and 1 cup green beans.' },
+        'w4-shrimp': { name: 'Lemon Garlic Shrimp & Zucchini Hash', kcal: 270, protein: 36, carbs: 12, fat: 3, text: 'Roast 4 chunked zucchini in place of the sweet potatoes. The zucchini gets the 10-minute head start, and the peppers, onions, and shrimp follow the same schedule.' },
+        'w4-shepherds': { name: "Turnip-Topped Shepherd's Pie", kcal: 245, protein: 33, carbs: 20, fat: 3, text: 'Boil 2 large peeled turnips until very tender, drain them well, and mash with the blended cottage cheese instead of potatoes. In the filling, replace the corn with 1 cup chopped mushrooms and 1 cup green beans.' },
         'w4-tropical': lcBerryBowl,
         'w5-oatmeal': lcChia,
         'w5-scramble': lcSame,
@@ -2340,10 +2339,10 @@
         'w7-chicken': lcSame,
         'w7-garlic-sauce': lcSame,
         'w7-bowl': { name: 'Shawarma Bowl with Pink Turnip Pickles', kcal: 235, protein: 30, carbs: 12, fat: 5, text: 'Swap the pickled beets, about 10 g of mostly sugar, for pickled turnips (the pink ones from the shawarma shop) or just extra dill pickles. Everything else stays.' },
-        'w7-potatoes': { name: 'Shawarma Roasted Cauliflower', kcal: 55, protein: 4, carbs: 10, fat: 0, portion: '2 cups florets', text: 'Roast 2 cups of cauliflower florets per portion with the same spices at 425°F for about 25 minutes, until the edges are dark and crisp. The cumin, paprika, and turmeric make it taste like shawarma-shop cauliflower.' },
+        'w7-potatoes': { name: 'Shawarma Roasted Turnips', kcal: 55, protein: 2, carbs: 12, fat: 0, portion: '1½ cups cubes', text: 'Roast 1½ cups of cubed turnip per portion with the same spices at 425°F for 30–35 minutes, until the edges are dark and crisp. The cumin, paprika, and turmeric make it taste like shawarma-shop roast potatoes.' },
         'w7-tropical': lcBerryBowl,
         'w8-oats': { name: 'Apple Pie Chia Jar', kcal: 221, protein: 16, carbs: 21, fat: 8, text: 'Chia replaces the oats.' },
-        'w8-buffalo-bowl': { name: 'Buffalo Chicken Cauli-Rice Bowl', kcal: 215, protein: 31, carbs: 10, fat: 4, text: 'Cauliflower rice and cucumber replace the beans and corn.' },
+        'w8-buffalo-bowl': { name: 'Buffalo Chicken Salad Bowl', kcal: 205, protein: 31, carbs: 8, fat: 4, text: 'Extra romaine and cucumber replace the beans and corn.' },
         'w8-soup': { name: 'Turkey Meatball & Zucchini Cabbage Soup', kcal: 235, protein: 36, carbs: 23, fat: 3, text: 'Zucchini and mushrooms replace the potatoes and carrot.' }
     };
 
@@ -2361,32 +2360,32 @@
         'w6-muffins': lcEggCupEdits(['1 cup diced tomatoes (squeezed dry)', '2 cups chopped spinach', '¼ cup grated Parmesan and 1 tsp oregano']),
         'w2-ranch': lcRanchEdits, 'w6-ranch': lcRanchEdits,
         'w4-buffalo': { rules: [['Raw carrot sticks and celery', 'Celery, cucumber, and radish sticks'], ['Serve with raw carrot and celery sticks', 'Serve with celery, cucumber, and radish sticks. The yogurt tames the heat just enough while the crisp veg provide the perfect crunch.']] },
-        'w1-southwest': { title: '🥗 Southwest Chicken & Cauli-Rice Bowl', rules: [['1 can Black beans', '4 cups riced cauliflower (microwave 2 minutes first)'], ['1 can Sweet corn', '2 cups diced tomato and bell pepper'], ['Divide chicken, beans', 'Divide chicken, cauliflower rice, and diced veg into 4 prep bowls.']], addIng: ['1 avocado, sliced (¼ per bowl)'] },
+        'w1-southwest': { title: '🥗 Southwest Chicken Salad Bowl', rules: [['1 can Black beans', '4 cups shredded romaine'], ['1 can Sweet corn', '2 cups diced tomato and bell pepper'], ['Divide chicken, beans', 'Divide chicken, romaine, and diced veg into 4 prep bowls.']], addIng: ['1 avocado, sliced (¼ per bowl)'] },
         'w1-chili': { title: "🍲 Dan's Bean-Free Chili", rules: [['1 can Kidney beans', '1 cup diced zucchini'], ['Add the remaining ingredients', 'Add the remaining ingredients (tomatoes, zucchini, mushrooms, chili powder, salt, vinegar, pepper, and crushed red pepper).']], addIng: ['1 cup chopped mushrooms'] },
         'w2-balsamic': { title: '🫙 Balsamic Chicken Bowl, No Beans', rules: [['1 can Black beans', '1 cup cherry tomatoes, halved'], ['Cucumbers (diced)', 'Double the cucumbers (diced)'], ['Balsamic vinegar', 'Balsamic vinegar (just a splash)']], addIng: ['2 cups arugula'] },
-        'w2-hash': { title: '🍳 Italian Egg & Cauliflower Hash', rules: [['Yellow potatoes', '2 cups small cauliflower florets (or diced radishes)'], ['2-3 eggs', '3 eggs'], ['Heat non-stick skillet', 'Heat non-stick skillet well with cooking spray. Add cauliflower, onion, and peppers; cover for 5 minutes.'], ['Cook until moisture', 'Uncover and cook until the moisture evaporates and the cauliflower gets a golden crust. Don\'t over-stir.']] },
+        'w2-hash': { title: '🍳 Italian Egg & Radish Hash', rules: [['Yellow potatoes', '2 cups diced radishes'], ['2-3 eggs', '3 eggs'], ['Heat non-stick skillet', 'Heat non-stick skillet well with cooking spray. Add radishes, onion, and peppers; cover for 5 minutes.'], ['Cook until moisture', 'Uncover and cook until the moisture evaporates and the radishes get a golden crust. Don\'t over-stir.']] },
         'w3-burger': { title: '🍔 Pre-Packed Burger Bowls, Sugar-Free Sauce', rules: [['4 tbsp low-sugar ketchup', '1 tbsp tomato paste + 1 tsp yellow mustard'], ['1 jar pickles', '1 jar dill pickles (not sweet), diced'], ['The Sauce:', '<strong>The Sauce:</strong> Blend cottage cheese with tomato paste, mustard, pickle juice, and garlic until silky smooth.']] },
         'w3-stew': { title: '🥩 Heavy-Hitting Beef, Turnip & Cabbage Stew', rules: [['1 bag yellow potatoes', '3 cups cubed turnip (or halved radishes)'], ['Celery and carrots', 'Celery (sliced) and 1 carrot'], ['Volume:', '<strong>Volume:</strong> Stir in cubed turnip and cabbage ribbons.'], ['Finish:', '<strong>Finish:</strong> Simmer covered 30 more mins until the turnip is fork-tender. Divide into 4 containers.']] },
-        'w4-shrimp': { title: '🍋 Sheet Pan Lemon Garlic Shrimp & Cauliflower Hash', rules: [['2-3 medium sweet potatoes', '4 cups cauliflower florets and 2 zucchini, chunked'], ['Sweet Potatoes First:', '<strong>Cauliflower First:</strong> Preheat oven to 400°F. Spread the cauliflower and zucchini on a sheet pan, spray lightly, season with salt, pepper, and paprika. Roast 10 mins.'], ['Add the Peppers', '<strong>Add the Peppers &amp; Onions:</strong> Pull the pan out, push the veg to the side, and add the peppers and onions. Spray lightly. Return to oven for another 10 mins.'], ['Quick Finish:', '<strong>Quick Finish:</strong> Pull the pan out. Scatter shrimp over the veggies and teaspoon-splash any remaining marinade over everything. Roast 5 more mins until shrimp turn pink and opaque.']] },
-        'w4-shepherds': { title: "🥔 Cauliflower-Topped Shepherd's Pie", rules: [['1 can whole kernel corn', '1 cup chopped mushrooms and 1 cup green beans'], ['1.5-2 lbs yellow', '2 large heads cauliflower, cut into florets'], ['The Mash:', '<strong>The Mash:</strong> Steam the cauliflower until very tender. Drain, press dry in a clean towel, then blend with the cottage cheese, ½ tsp salt, ½ tsp pepper, and garlic powder until silky.'], ['The Base:', '<strong>The Base:</strong> Brown turkey and onion in a sprayed skillet. Add remaining seasonings, tomato paste, Worcestershire, broth, mushrooms, and green beans. Simmer until it\'s not watery.'], ['Assembly:', '<strong>Assembly:</strong> Pour filling into a 9x9 baking dish (or 4 oven-safe containers). Spread cauliflower mash evenly over top.']] },
+        'w4-shrimp': { title: '🍋 Sheet Pan Lemon Garlic Shrimp & Zucchini Hash', rules: [['2-3 medium sweet potatoes', '4 zucchini, chunked'], ['Sweet Potatoes First:', '<strong>Zucchini First:</strong> Preheat oven to 400°F. Spread the zucchini on a sheet pan, spray lightly, season with salt, pepper, and paprika. Roast 10 mins.'], ['Add the Peppers', '<strong>Add the Peppers &amp; Onions:</strong> Pull the pan out, push the veg to the side, and add the peppers and onions. Spray lightly. Return to oven for another 10 mins.'], ['Quick Finish:', '<strong>Quick Finish:</strong> Pull the pan out. Scatter shrimp over the veggies and teaspoon-splash any remaining marinade over everything. Roast 5 more mins until shrimp turn pink and opaque.']] },
+        'w4-shepherds': { title: "🥔 Turnip-Topped Shepherd's Pie", rules: [['1 can whole kernel corn', '1 cup chopped mushrooms and 1 cup green beans'], ['1.5-2 lbs yellow', '2 large turnips, peeled and cubed'], ['The Mash:', '<strong>The Mash:</strong> Boil the turnips until very tender. Drain well, press dry in a clean towel, then blend with the cottage cheese, ½ tsp salt, ½ tsp pepper, and garlic powder until silky.'], ['The Base:', '<strong>The Base:</strong> Brown turkey and onion in a sprayed skillet. Add remaining seasonings, tomato paste, Worcestershire, broth, mushrooms, and green beans. Simmer until it\'s not watery.'], ['Assembly:', '<strong>Assembly:</strong> Pour filling into a 9x9 baking dish (or 4 oven-safe containers). Spread turnip mash evenly over top.']] },
         'w5-fiesta': { title: '🧀 "Melt" Chicken & Fiesta Veggie Salad', rules: [['1 can (15oz) black beans', '2 cups chopped cucumber'], ['1 can (15oz) sweet corn', '1 diced bell pepper']], addIng: ['1 avocado, diced (¼ per serving)'] },
         'w6-veggies': { title: '🫑 Roasted Zucchini, Mushroom & Tomato Veggies', rules: [['2 zucchini', '4 zucchini — cut into ½-inch half-moons'], ['2 bell peppers', '1 bell pepper — cut into 1-inch chunks'], ['1 red onion', '½ red onion — cut into 1-inch wedges through the root']], addIng: ['1 cup whole button mushrooms'] },
         'w7-bowl': { rules: [['Pickled beets', 'Pink pickled turnips or extra pickles (already on hand) — packed on the side'], ['Bring the pickles and pickled beets', 'Bring the pickles and pickled turnips on the side. They\'re the payoff.']] },
-        'w7-potatoes': { title: '🥦 Shawarma Roasted Cauliflower', rules: [['medium yellow or russet', '2 large heads cauliflower, cut into florets'], ['Cube potatoes', 'Spread the cauliflower in a single layer on the pan. Spray tops with cooking spray.'], ['Roast 30–35 minutes', 'Roast about 25 minutes, flipping halfway through, until dark and crisp at the edges.']] },
+        'w7-potatoes': { title: '🥘 Shawarma Roasted Turnips', rules: [['medium yellow or russet', '2 large turnips, peeled and cubed (~1 inch)'], ['Cube potatoes', 'Spread the turnip cubes in a single layer on the pan. Spray tops with cooking spray.']] },
         'w8-oats': { title: '🥧 Apple Pie Chia Jar', rules: [['½ cup rolled oats', '2 tbsp chia seeds'], ['½ apple', '¼ apple, finely diced'], ['Stir the oats', 'Stir the chia seeds, yogurt, almond milk, and cinnamon together in a jar.']] },
-        'w8-buffalo-bowl': { title: '🌶️ Buffalo Chicken Cauli-Rice Bowl', rules: [['1 can black beans', '4 cups riced cauliflower (microwave 2 minutes first)'], ['1 can sweet corn', '1 cup diced cucumber'], ['Divide the romaine', 'Divide the romaine and cauliflower rice into 4 containers and top with the buffalo chicken, cucumber, celery, and green onion.']] },
+        'w8-buffalo-bowl': { title: '🌶️ Buffalo Chicken Salad Bowl', rules: [['1 can black beans', ''], ['1 can sweet corn', '1 cup diced cucumber'], ['4 cups shredded romaine', '6 cups shredded romaine'], ['Divide the romaine', 'Divide the romaine into 4 containers and top with the buffalo chicken, cucumber, celery, and green onion.']] },
         'w8-soup': { title: '🍲 Italian Turkey Meatball & Zucchini Cabbage Soup', rules: [['yellow potatoes', '2 cups diced zucchini'], ['1 zucchini', '1 cup sliced mushrooms'], ['1 carrot', ''], ['soften the onion', 'In a large sprayed pot, soften the onion and celery with the tomato paste for 4 minutes.'], ['Add the tomatoes', 'Add the tomatoes, broth, and Italian seasoning. Bring to a boil, then simmer 10 minutes.'], ['Stir in the cabbage', 'Stir in the cabbage, zucchini, and mushrooms and simmer 15 more minutes, until tender.']] }
     };
 
     const lowCarbDays = {
-        week1: { meals: [['Breakfast', ['w1-oatmeal']], ['AM Snack', 'egg'], ['Lunch', ['w1-southwest']], ['PM Snack', ['w1-tropical']], ['Supper', ['w1-chili']], ['Late Snack', ['w1-mousse']]], buy: ['Chia seeds & unsweetened almond milk', 'Cauliflower rice (1 bag) & an avocado', 'Zucchini & mushrooms (for the chili)', 'Raspberries', 'Unsweetened cocoa, vanilla & stevia'], skip: ['Rolled oats & maple syrup', 'Black beans & kidney beans', 'Sweet corn', 'Pineapple, apples & bananas'] },
-        week2: { meals: [['Breakfast', ['w2-muffins']], ['AM Snack', ['w2-ranch']], ['Lunch', ['w2-balsamic']], ['PM Snack', ['w2-tropical']], ['Supper', ['w2-hash']], ['Late Snack', ['w2-cheesecake']]], buy: ['2 dozen eggs, spinach, mushrooms & feta (egg cups)', 'Celery, cucumber, radishes & bell peppers (dippers)', 'Cherry tomatoes & arugula', '1 large cauliflower', 'Light cream cheese, raspberries & lemon', 'Vanilla & stevia'], skip: ['Bananas & rolled oats', 'Black beans', 'Yellow potatoes', 'Carrots', 'Pineapple & apples'] },
+        week1: { meals: [['Breakfast', ['w1-oatmeal']], ['AM Snack', 'egg'], ['Lunch', ['w1-southwest']], ['PM Snack', ['w1-tropical']], ['Supper', ['w1-chili']], ['Late Snack', ['w1-mousse']]], buy: ['Chia seeds & unsweetened almond milk', 'Romaine hearts & an avocado', 'Zucchini & mushrooms (for the chili)', 'Raspberries', 'Unsweetened cocoa, vanilla & stevia'], skip: ['Rolled oats & maple syrup', 'Black beans & kidney beans', 'Sweet corn', 'Pineapple, apples & bananas'] },
+        week2: { meals: [['Breakfast', ['w2-muffins']], ['AM Snack', ['w2-ranch']], ['Lunch', ['w2-balsamic']], ['PM Snack', ['w2-tropical']], ['Supper', ['w2-hash']], ['Late Snack', ['w2-cheesecake']]], buy: ['2 dozen eggs, spinach, mushrooms & feta (egg cups)', 'Celery, cucumber, radishes & bell peppers (dippers)', 'Cherry tomatoes & arugula', '2 extra bunches of radishes (hash)', 'Light cream cheese, raspberries & lemon', 'Vanilla & stevia'], skip: ['Bananas & rolled oats', 'Black beans', 'Yellow potatoes', 'Carrots', 'Pineapple & apples'] },
         week3: { meals: [['Breakfast', ['w3-oatmeal']], ['AM Snack', 'egg'], ['Lunch', ['w3-burger', 'w3-mushroom']], ['PM Snack', ['w3-tropical']], ['Supper', ['w3-stew']], ['Late Snack', ['w3-mugcake']]], buy: ['Chia seeds & unsweetened almond milk', 'Tomato paste, yellow mustard & dill pickles (not sweet)', 'Turnips or radishes (instead of potatoes)', 'Cocoa, baking powder, vanilla & stevia (mug cake)', 'Raspberries'], skip: ['Rolled oats & maple syrup', 'Yellow potatoes', 'Low-sugar ketchup', 'Pineapple & apples'] },
-        week4: { meals: [['Breakfast', ['w4-muffins']], ['AM Snack', ['w4-buffalo']], ['Lunch', ['w4-shrimp']], ['PM Snack', ['w4-tropical']], ['Supper', ['w4-shepherds']], ['Late Snack', ['w4-bark']]], buy: ['2 dozen eggs, red pepper & green onions (egg cups)', '3 large cauliflower (hash and mash)', 'Zucchini, mushrooms & green beans', 'Celery, cucumber & radishes (dippers)', '85% dark chocolate with a peanut-free label', '2 extra cups nonfat Greek yogurt, raspberries, vanilla & stevia (bark)'], skip: ['Bananas & rolled oats', 'Sweet potatoes & yellow potatoes', 'Sweet corn', 'Carrots', 'Pineapple & apples'] },
+        week4: { meals: [['Breakfast', ['w4-muffins']], ['AM Snack', ['w4-buffalo']], ['Lunch', ['w4-shrimp']], ['PM Snack', ['w4-tropical']], ['Supper', ['w4-shepherds']], ['Late Snack', ['w4-bark']]], buy: ['2 dozen eggs, red pepper & green onions (egg cups)', '2 large turnips (mash)', 'Zucchini, mushrooms & green beans', 'Celery, cucumber & radishes (dippers)', '85% dark chocolate with a peanut-free label', '2 extra cups nonfat Greek yogurt, raspberries, vanilla & stevia (bark)'], skip: ['Bananas & rolled oats', 'Sweet potatoes & yellow potatoes', 'Sweet corn', 'Carrots', 'Pineapple & apples'] },
         week5: { meals: [['Breakfast', ['w5-oatmeal']], ['AM Snack', 'egg'], ['Lunch', ['w5-scramble']], ['PM Snack', ['w5-tropical']], ['Supper', ['w5-fiesta']], ['Late Snack', ['w5-fluff']]], buy: ['Chia seeds & unsweetened almond milk', 'Cucumbers, a bell pepper & an avocado', 'Sugar-free strawberry gelatin', 'Strawberries & whipped cream'], skip: ['Rolled oats & maple syrup', 'Black beans', 'Sweet corn', 'Pineapple & apples'] },
         week6: { meals: [['Breakfast', ['w6-muffins']], ['AM Snack', ['w6-ranch']], ['Lunch', ['w6-greek-salad']], ['PM Snack', ['w6-tropical']], ['Supper', ['w6-chicken', 'w6-veggies']], ['Late Snack', ['w6-chia']]], buy: ['2 dozen eggs, spinach & tomatoes (egg cups)', 'Extra zucchini & mushrooms', 'Celery, cucumber, radishes & bell peppers (dippers)', 'Chia seeds, unsweetened almond milk & cocoa', 'Raspberries, vanilla & stevia'], skip: ['Bananas & rolled oats', 'Carrots', 'Pineapple & apples'] },
-        week7: { meals: [['Breakfast', ['w7-oatmeal']], ['AM Snack', 'egg'], ['Lunch', ['w7-bowl']], ['PM Snack', ['w7-tropical']], ['Supper', ['w7-chicken', 'w7-potatoes', 'w7-garlic-sauce']], ['Late Snack', ['w7-icecream']]], buy: ['Chia seeds & unsweetened almond milk', '2 large cauliflower', 'Pickled turnips (or extra dill pickles)', 'Frozen strawberries or raspberries', 'Vanilla & stevia'], skip: ['Rolled oats & maple syrup', 'Pickled beets', 'Potatoes', 'Pineapple & apples'] },
-        week8: { meals: [['Breakfast', ['w8-oats']], ['AM Snack', ['w8-deviled']], ['Lunch', ['w8-buffalo-bowl']], ['PM Snack', ['w8-rollups']], ['Supper', ['w8-soup']], ['Late Snack', ['w8-brownie']]], buy: ['Chia seeds', 'Cauliflower rice (1 bag) & an extra cucumber', 'Mushrooms & extra zucchini', 'Fat-free cottage cheese, cocoa, vanilla & stevia (sweet)', 'Raspberries'], skip: ['Rolled oats', 'Black beans & sweet corn', 'Yellow potatoes & carrots'] }
+        week7: { meals: [['Breakfast', ['w7-oatmeal']], ['AM Snack', 'egg'], ['Lunch', ['w7-bowl']], ['PM Snack', ['w7-tropical']], ['Supper', ['w7-chicken', 'w7-potatoes', 'w7-garlic-sauce']], ['Late Snack', ['w7-icecream']]], buy: ['Chia seeds & unsweetened almond milk', '2 large turnips', 'Pickled turnips (or extra dill pickles)', 'Frozen strawberries or raspberries', 'Vanilla & stevia'], skip: ['Rolled oats & maple syrup', 'Pickled beets', 'Potatoes', 'Pineapple & apples'] },
+        week8: { meals: [['Breakfast', ['w8-oats']], ['AM Snack', ['w8-deviled']], ['Lunch', ['w8-buffalo-bowl']], ['PM Snack', ['w8-rollups']], ['Supper', ['w8-soup']], ['Late Snack', ['w8-brownie']]], buy: ['Chia seeds', 'Extra romaine & an extra cucumber', 'Mushrooms & extra zucchini', 'Fat-free cottage cheese, cocoa, vanilla & stevia (sweet)', 'Raspberries'], skip: ['Rolled oats', 'Black beans & sweet corn', 'Yellow potatoes & carrots'] }
     };
 
     const cardTitle = card => card.querySelector('h4').firstChild.textContent.replace(/\s*\(.+\)\s*$/, '').trim();
@@ -2488,9 +2487,10 @@
         shoppingHeading.after(lcShopping);
     });
 
-    // Small-batch mode: every recipe that makes 4 or more servings is halved, so one lunch dish and one supper dish feed 1-2 people.
+    // Double-batch mode: every recipe that makes 4 or more servings is doubled, so one lunch dish and one supper dish feed 2 people.
     // Single-serving recipes (breakfasts, snacks, sweets) are left alone: make one per person.
-    const SB_FACTOR = 0.5;
+    // (The smallBatch / sb- names are kept from the first version of this toggle, which halved recipes.)
+    const SB_FACTOR = 2;
     const smallBatchIds = Object.keys(nutrition).filter(id => Number(nutrition[id][5]) >= 4);
     // These ingredient lists are already per portion, so only the yield changes.
     const smallBatchPerPortion = ['w7-bowl'];
@@ -2516,18 +2516,16 @@
         return whole ? (ascii ? `${whole} ${char}` : `${whole}${char}`) : char;
     }
 
-    // Halve one quantity (or a range). Cups that no longer divide cleanly become tablespoons, and tablespoons below 1 become teaspoons.
-    function halve(values, unit) {
+    // Double one quantity (or a range). Teaspoons of 3 or more become tablespoons.
+    function scaleQty(values, unit) {
         let vals = values.map(value => value * SB_FACTOR);
         const top = vals[vals.length - 1];
         let outUnit = unit;
         if (/^cups?$/.test(unit)) {
-            const clean = top >= 0.25 && (Math.abs(top * 4 - Math.round(top * 4)) < 0.01 || Math.abs(top * 3 - Math.round(top * 3)) < 0.01);
-            if (clean) outUnit = top > 1 ? 'cups' : 'cup';
-            else { vals = vals.map(value => Math.round(value * 32) / 2); outUnit = 'tbsp'; }
-        } else if (unit === 'tbsp' && top < 1) {
-            vals = vals.map(value => Math.round(value * 12) / 4);
-            outUnit = 'tsp';
+            outUnit = top > 1 ? 'cups' : 'cup';
+        } else if (unit === 'tsp' && top >= 3 && Math.abs(top / 3 - Math.round(top / 3)) < 0.01) {
+            vals = vals.map(value => value / 3);
+            outUnit = 'tbsp';
         } else if (/^lbs?$/.test(unit)) {
             outUnit = top > 1 ? 'lbs' : 'lb';
         }
@@ -2536,7 +2534,8 @@
 
     const QTY_NUMBER = '(?:\\d*[½¼¾⅓⅔⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?)';
     const QTY_PATTERN = new RegExp(`(~?)(${QTY_NUMBER})(?:\\s*([–-])\\s*(${QTY_NUMBER}))?(?:(\\s*)(cups?|tbsp|tsp|lbs?|oz|kg)\\b)?`, 'g');
-    const PLURALS = /\b(heads|bananas|tomatoes|cucumbers|peppers|handfuls|breasts|potatoes|cloves|stalks|eggs|whites|onions|lemons|limes|carrots|cans)\b/gi;
+    const SINGULARS = /\b(head|banana|tomato|cucumber|pepper|handful|breast|potato|clove|stalk|egg|white|onion|lemon|lime|carrot|can|bag|jar|bunch|avocado)\b/gi;
+    const pluralize = word => /^(tomato|potato)$/i.test(word) ? word + 'es' : word + 's';
 
     // The leading quantity of an ingredient line is always scaled. Later quantities are scaled only when they carry a unit,
     // and "~1 tbsp per bowl" style amounts are left alone because they are already per portion.
@@ -2548,24 +2547,27 @@
             if (tilde || (!isLeading && !unit)) return match;
             if (unit && /^\s+per\b/.test(html.slice(offset + match.length))) return match;
             const original = [parseQty(first), ...(second ? [parseQty(second)] : [])];
-            const { vals, unit: outUnit } = halve(original, unit || '');
+            const { vals, unit: outUnit } = scaleQty(original, unit || '');
             if (isLeading) leading = { top: vals[vals.length - 1], originalTop: original[original.length - 1], hadUnit: Boolean(unit) };
             return vals.map(value => formatQty(value)).join(dash || '') + (unit ? space + outUnit : '');
         });
-        if (!leading || leading.hadUnit || leading.top !== 1 || leading.originalTop <= 1) return scaled;
+        if (!leading || leading.hadUnit || leading.top <= 1 || leading.originalTop > 1) return scaled;
         const cut = scaled.search(/[,(—]/);
         const head = cut === -1 ? scaled : scaled.slice(0, cut);
-        const fixed = head.replace(PLURALS, word => /oes$/i.test(word) ? word.slice(0, -2) : word.slice(0, -1));
+        const fixed = head.replace(SINGULARS, pluralize);
         return fixed + (cut === -1 ? '' : scaled.slice(cut));
     }
 
-    // Halve a yield pill such as "Yields: 4 lunches". The serving size after "serving =" stays as it is.
+    // Double a yield pill such as "Yields: 4 lunches". The serving size after "serving =" stays as it is.
     function scalePill(text) {
-        return text.replace(/(~?)(\d+)(\s+(?:lunch(?:es)?|suppers?|portions?|muffins?|egg cups|halves|pieces|breasts|sides|eggs|crisps|cup)\b)/g, (match, tilde, number, tail, offset) =>
-            /serving = $/.test(text.slice(0, offset)) ? match : tilde + formatQty(Number(number) * SB_FACTOR) + tail);
+        return text.replace(/(~?)(\d+)(\s+(?:lunch(?:es)?|suppers?|portions?|muffins?|egg cups|halves|pieces|breasts|sides|eggs|crisps|cups?)\b)/g, (match, tilde, number, tail, offset) => {
+            if (/serving = $/.test(text.slice(0, offset))) return match;
+            const total = Number(number) * SB_FACTOR;
+            return tilde + formatQty(total) + (/cup$/.test(tail) && total > 1 ? tail + 's' : tail);
+        });
     }
 
-    // Halve a YAZIO ledger amount such as "1 1/2 cups" or "454 g".
+    // Double a YAZIO ledger amount such as "1 1/2 cups" or "454 g".
     function scaleAmount(text) {
         const match = text.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)|^\d+(?:\.\d+)?/);
         if (!match) return text;
@@ -2581,33 +2583,28 @@
 
     // Step and description numbers that depend on the batch size. Card rules run before the shared ones.
     const smallBatchRules = [
-        [/\b4 (containers|prep bowls|lunch containers|oven-safe containers|bowls)\b/g, '2 $1'],
-        [/the same 12-cup muffin tin/g, 'the same muffin tin (6 cups)'],
-        [/a 12-cup muffin tin/g, '6 cups of a muffin tin'],
-        [/between 12 cups/g, 'between 6 cups'],
-        [/between the 12 cups/g, 'between the 6 cups'],
-        [/Whisk bananas, almond milk, egg whites,/g, 'Whisk the banana, almond milk, egg white,']
+        [/\b4 (containers|prep bowls|lunch containers|oven-safe containers|bowls)\b/g, '8 $1'],
+        [/a 12-cup muffin tin/g, 'two 12-cup muffin tins'],
+        [/the same 12-cup muffin tin/g, 'the same two 12-cup muffin tins'],
+        [/between 12 cups/g, 'between 24 cups'],
+        [/between the 12 cups/g, 'between the 24 cups']
     ];
     const smallBatchCardRules = {
-        'w4-shepherds': [[/a 9x9 baking dish/, 'an 8x8 baking dish']],
-        'w4-bark': [[/Break into 8 pieces/, 'Break into 4 pieces']],
+        'w4-shepherds': [[/a 9x9 baking dish/, 'a 9x13 baking dish']],
+        'w4-bark': [[/Line a small baking sheet/, 'Line a large baking sheet'], [/Break into 8 pieces/, 'Break into 16 pieces']],
         'w6-chicken': [
-            [/Let all 4 breasts cool\. Slice 2 and store for Greek Salad lunches\. Keep 2 whole/, 'Let both breasts cool. Slice 1 and store for the Greek Salad lunches. Keep 1 whole'],
-            [/\(4 breasts\)/, '(2 breasts)'],
-            [/2 breasts sliced for Greek salad lunches, 2 kept whole/, '1 breast sliced for Greek salad lunches, 1 kept whole'],
-            [/divided across 4 breasts/, 'divided across 2 breasts']
+            [/Let all 4 breasts cool\. Slice 2 and store for Greek Salad lunches\. Keep 2 whole/, 'Let all 8 breasts cool. Slice 4 and store for Greek Salad lunches. Keep 4 whole'],
+            [/\(4 breasts\)/, '(8 breasts)'],
+            [/2 breasts sliced for Greek salad lunches, 2 kept whole/, '4 breasts sliced for Greek salad lunches, 4 kept whole'],
+            [/divided across 4 breasts/, 'divided across 8 breasts']
         ],
-        'w6-veggies': [[/Divide into 4 containers alongside the 4 whole supper chicken breasts/, 'Divide into 2 containers alongside the whole supper chicken breast']],
-        'w7-chicken': [[/Divide into 8 equal 3-oz portions\. Four go into cold lunch bowls; four pair/, 'Divide into 4 equal 3-oz portions. Two go into cold lunch bowls; two pair']],
-        'w7-potatoes': [[/Divide into 4 containers alongside the 4 shawarma/, 'Divide into 2 containers alongside the 2 shawarma']],
-        'w8-soup': [[/Roll into about 24 small meatballs/, 'Roll into about 12 small meatballs']]
-    };
-    // Ingredient lines with two quantities and no units, which the shared scaler cannot halve on its own.
-    const smallBatchIngredients = {
-        'w4-shrimp': [['4 cups cauliflower florets and 2 zucchini, chunked', '2 cups cauliflower florets and 1 zucchini, chunked']]
+        'w6-veggies': [[/Divide into 4 containers alongside the 4 whole supper chicken breasts/, 'Divide into 8 containers alongside the whole supper chicken breasts']],
+        'w7-chicken': [[/Divide into 8 equal 3-oz portions\. Four go into cold lunch bowls; four pair/, 'Divide into 16 equal 3-oz portions. Eight go into cold lunch bowls; eight pair']],
+        'w7-potatoes': [[/Divide into 4 containers alongside the 4 shawarma/, 'Divide into 8 containers alongside the 8 shawarma']],
+        'w8-soup': [[/Roll into about 24 small meatballs/, 'Roll into about 48 small meatballs']]
     };
     const smallBatchIntroRules = {
-        week6: [[/Four garlic parmesan chicken breasts/, 'Two garlic parmesan chicken breasts'], [/Two breasts get sliced/, 'One breast gets sliced'], [/The other two go whole/, 'The other goes whole']]
+        week6: [[/Four garlic parmesan chicken breasts/, 'Eight garlic parmesan chicken breasts'], [/Two breasts get sliced/, 'Four breasts get sliced'], [/The other two go whole/, 'The other four go whole']]
     };
 
     const smallUndo = [];
@@ -2639,9 +2636,7 @@
                 const base = item.innerHTML;
                 const changed = smallEdit(item, 'innerHTML', html => {
                     const ruled = applyRules(html, rules);
-                    if (!ingredients.has(item)) return ruled;
-                    const override = (smallBatchIngredients[id] || []).find(([original]) => original === html);
-                    return override ? override[1] : scaleIngredient(ruled);
+                    return ingredients.has(item) ? scaleIngredient(ruled) : ruled;
                 });
                 if (changed) {
                     item.dataset.sbBase = base;
@@ -2663,12 +2658,12 @@
         const week = document.getElementById(weekId);
         const banner = document.createElement('div');
         banner.className = 'sb-panel sb-only';
-        banner.innerHTML = '<p><strong>👥 Small-batch mode is on.</strong> The lunch and supper dishes below are halved so each makes 2 portions, enough for 1–2 people. Breakfasts, snacks, and sweets are single servings, so make one per person.</p>';
+        banner.innerHTML = '<p><strong>👥 Double-batch mode is on.</strong> The lunch and supper dishes below are doubled so each makes twice as many portions, enough for 2 people. Breakfasts, snacks, and sweets are single servings, so make one per person.</p>';
         week.querySelector('h3').before(banner);
         const shoppingHeading = [...week.querySelectorAll('h3')].find(heading => heading.textContent.includes('Shopping List'));
         const shoppingNote = document.createElement('div');
         shoppingNote.className = 'sb-panel sb-only';
-        shoppingNote.innerHTML = '<p><strong>👥 Small-batch mode:</strong> the recipes use about half of these amounts. Buy the smallest pack of each item and use the rest next week.</p>';
+        shoppingNote.innerHTML = '<p><strong>👥 Double-batch mode:</strong> the recipes use about double these amounts. Buy twice as much of each item, or the next size up.</p>';
         shoppingHeading.after(shoppingNote);
     });
 
